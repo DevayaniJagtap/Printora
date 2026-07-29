@@ -1,0 +1,9 @@
+[
+  { "id": "all",        "label": "All Polos",        "count": 8 },
+  { "id": "mens",       "label": "Men's Polo",        "count": 3 },
+  { "id": "womens",     "label": "Women's Polo",      "count": 1 },
+  { "id": "premium",    "label": "Premium Polo",      "count": 2 },
+  { "id": "corporate",  "label": "Corporate Polo",    "count": 1 },
+  { "id": "sports",     "label": "Sports Polo",       "count": 2 },
+  { "id": "embroidered","label": "Embroidered Polo",  "count": 1 }
+]

@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 900" role="img" aria-labelledby="title desc">
+  <title id="title">Custom Boy T-shirt</title>
+  <desc id="desc">Illustration of a boy wearing a customizable t-shirt.</desc>
+  <rect width="900" height="900" rx="28" fill="#eef2ff"/>
+  <circle cx="450" cy="150" r="120" fill="#fed7aa"/>
+  <path d="M380 150c0-18 18-40 40-40s40 22 40 40c0 8-4 16-10 22a70 70 0 0 1-60 0c-6-6-10-14-10-22Z" fill="#111827"/>
+  <path d="M310 250c0 0 45 75 90 75s90-75 90-75 20 135 20 175-40 66-90 66-90-24-90-66 0-175 0-175Z" fill="#2563eb"/>
+  <path d="M330 300c0 0 28 18 80 18s80-18 80-18" fill="none" stroke="#1e293b" stroke-width="12" stroke-linecap="round"/>
+  <path d="M330 280c0 0 22 12 50 12s50-12 50-12" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round" opacity="0.75"/>
+  <path d="M310 420c25 35 80 35 120 35s95 0 120-35" fill="none" stroke="#111827" stroke-width="18" stroke-linecap="round"/>
+  <circle cx="445" cy="135" r="12" fill="#111827"/>
+  <circle cx="475" cy="135" r="12" fill="#111827"/>
+  <path d="M420 170c18 10 40 10 58 0" fill="none" stroke="#111827" stroke-width="10" stroke-linecap="round"/>
+  <text x="450" y="780" fill="#111827" font-size="68" font-weight="700" text-anchor="middle" font-family="Inter, Arial, sans-serif">Boy</text>
+  <text x="450" y="840" fill="#334155" font-size="38" text-anchor="middle" font-family="Inter, Arial, sans-serif">Custom T-shirt</text>
+</svg>

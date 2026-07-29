@@ -1,0 +1,68 @@
+[
+  {
+    "id": "rev-001",
+    "name": "Rohan Malhotra",
+    "company": "TechSpark Solutions",
+    "role": "Operations Head",
+    "rating": 5,
+    "review": "We ordered 500 custom polo shirts for our entire team across India. The embroidery was razor-sharp, fabric was premium, and every shirt matched the sample exactly. Delivered in 6 days. Our team loves wearing them.",
+    "imageUrl": "https://ui-avatars.com/api/?name=Rohan+Malhotra&background=2563EB&color=ffffff&bold=true&size=80&rounded=true",
+    "date": "April 2025",
+    "orderQty": 500
+  },
+  {
+    "id": "rev-002",
+    "name": "Priya Sharma",
+    "company": "Bloom Hospitality Group",
+    "role": "GM – Brand Operations",
+    "rating": 5,
+    "review": "Our hotel chain has ordered staff uniforms from Printora for two years running. The consistency across batches is remarkable — every reorder matches the previous exactly in colour and fit. Outstanding service.",
+    "imageUrl": "https://ui-avatars.com/api/?name=Priya+Sharma&background=0D9488&color=ffffff&bold=true&size=80&rounded=true",
+    "date": "March 2025",
+    "orderQty": 300
+  },
+  {
+    "id": "rev-003",
+    "name": "Aakash Verma",
+    "company": "FitZone Gym Network",
+    "role": "Marketing Director",
+    "rating": 5,
+    "review": "Ordered performance dry-fit polos for 12 gym branches. The fabric keeps staff cool all day, the screen printing is vibrant, and after 60+ washes there is zero fading. Incredible value for bulk orders.",
+    "imageUrl": "https://ui-avatars.com/api/?name=Aakash+Verma&background=DC2626&color=ffffff&bold=true&size=80&rounded=true",
+    "date": "February 2025",
+    "orderQty": 240
+  },
+  {
+    "id": "rev-004",
+    "name": "Nisha Kapoor",
+    "company": "Sunrise Healthcare",
+    "role": "HR Manager",
+    "rating": 5,
+    "review": "Clinical staff need comfortable, professional uniforms. Printora's polo shirts tick every box — breathable fabric, crisp embroidery, and wide size range including 3XL. Our staff feel proud in them.",
+    "imageUrl": "https://ui-avatars.com/api/?name=Nisha+Kapoor&background=7C3AED&color=ffffff&bold=true&size=80&rounded=true",
+    "date": "January 2025",
+    "orderQty": 150
+  },
+  {
+    "id": "rev-005",
+    "name": "Deepak Joshi",
+    "company": "RedLine Retail Chain",
+    "role": "Store Operations Manager",
+    "rating": 4,
+    "review": "We needed 400 polos in 5 days for a store launch and Printora delivered. Quick turnaround, great bulk pricing, and the quality was consistent across all sizes. Minor size delay was sorted within hours.",
+    "imageUrl": "https://ui-avatars.com/api/?name=Deepak+Joshi&background=F59E0B&color=ffffff&bold=true&size=80&rounded=true",
+    "date": "December 2024",
+    "orderQty": 400
+  },
+  {
+    "id": "rev-006",
+    "name": "Kavya Iyer",
+    "company": "Greenleaf Schools",
+    "role": "Principal",
+    "rating": 5,
+    "review": "School polo shirts need to be durable, comfortable for children, and affordable. Printora hit all three perfectly. Parents and students love the fit and quality. We are now on our third annual order.",
+    "imageUrl": "https://ui-avatars.com/api/?name=Kavya+Iyer&background=166534&color=ffffff&bold=true&size=80&rounded=true",
+    "date": "November 2024",
+    "orderQty": 600
+  }
+]

@@ -1,0 +1,75 @@
+[
+  {
+    "id": "priceRange",
+    "label": "Price Range",
+    "type": "radio",
+    "options": [
+      { "id": "under-500",   "label": "Under ₹500",       "count": 2 },
+      { "id": "500-800",     "label": "₹500 – ₹800",      "count": 4 },
+      { "id": "800-1200",    "label": "₹800 – ₹1,200",    "count": 2 },
+      { "id": "above-1200",  "label": "Above ₹1,200",     "count": 0 }
+    ]
+  },
+  {
+    "id": "fabric",
+    "label": "Fabric",
+    "type": "checkbox",
+    "options": [
+      { "id": "cotton-pique",   "label": "Cotton Pique",      "count": 2 },
+      { "id": "polyester",      "label": "Polyester Dry-Fit", "count": 3 },
+      { "id": "supima-cotton",  "label": "Supima Cotton",     "count": 1 },
+      { "id": "pima-cotton",    "label": "Pima Cotton",       "count": 1 },
+      { "id": "oxford-weave",   "label": "Oxford Weave",      "count": 1 },
+      { "id": "organic-cotton", "label": "Organic Cotton",    "count": 1 }
+    ]
+  },
+  {
+    "id": "fit",
+    "label": "Fit",
+    "type": "checkbox",
+    "options": [
+      { "id": "regular-fit",  "label": "Regular Fit",  "count": 3 },
+      { "id": "slim-fit",     "label": "Slim Fit",     "count": 2 },
+      { "id": "athletic-fit", "label": "Athletic Fit", "count": 2 },
+      { "id": "relaxed-fit",  "label": "Relaxed Fit",  "count": 1 }
+    ]
+  },
+  {
+    "id": "sizes",
+    "label": "Size",
+    "type": "size",
+    "options": [
+      { "id": "xs",  "label": "XS"  },
+      { "id": "s",   "label": "S"   },
+      { "id": "m",   "label": "M"   },
+      { "id": "l",   "label": "L"   },
+      { "id": "xl",  "label": "XL"  },
+      { "id": "2xl", "label": "2XL" },
+      { "id": "3xl", "label": "3XL" }
+    ]
+  },
+  {
+    "id": "printingMethod",
+    "label": "Printing Method",
+    "type": "checkbox",
+    "options": [
+      { "id": "embroidery",      "label": "Embroidery",      "count": 4 },
+      { "id": "screen-printing", "label": "Screen Printing", "count": 6 },
+      { "id": "heat-transfer",   "label": "Heat Transfer",   "count": 2 },
+      { "id": "dtf-printing",    "label": "DTF Printing",    "count": 4 }
+    ]
+  },
+  {
+    "id": "brand",
+    "label": "Brand",
+    "type": "checkbox",
+    "options": [
+      { "id": "printora-originals", "label": "Printora Originals", "count": 2 },
+      { "id": "printora-active",    "label": "Printora Active",    "count": 2 },
+      { "id": "printora-premium",   "label": "Printora Premium",   "count": 1 },
+      { "id": "printora-corporate", "label": "Printora Corporate", "count": 1 },
+      { "id": "printora-heritage",  "label": "Printora Heritage",  "count": 1 },
+      { "id": "printora-eco",       "label": "Printora Eco",       "count": 1 }
+    ]
+  }
+]

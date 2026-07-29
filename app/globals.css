@@ -1,0 +1,123 @@
+@import "tailwindcss";
+
+/* ── Printora Typography System ──────────────────────────────
+   Single source of truth for all font sizes across the site.
+   Every component reads from these tokens — never add arbitrary
+   one-off sizes to individual files.
+
+   Scale reference:
+     --fs-2xs   13px  small metadata, dates, counts
+     --fs-xs    14px  secondary body, breadcrumbs, filter options
+     --fs-sm    15px  nav labels, FAQ answers, button text
+     --fs-base  16px  primary body, search placeholder
+     --fs-md    17px  product titles, FAQ questions, nav labels (lg)
+     --fs-lg    18px  prices, larger body text
+     --fs-xl    21px  card group headings
+     --fs-2xl   24px  logo brand text, minor headings
+     --fs-3xl   30px  section H2 mobile
+     --fs-4xl   36px  section H2 desktop, page H1 mobile
+     --fs-5xl   44px  page H1 / display tablet
+     --fs-display 48px display hero desktop
+─────────────────────────────────────────────────────────────── */
+
+:root {
+  --background: #ffffff;
+  --foreground: #0F172A;
+
+  /* Font-size tokens */
+  --fs-2xs:     0.8125rem;   /* 13px */
+  --fs-xs:      0.875rem;    /* 14px */
+  --fs-sm:      0.9375rem;   /* 15px */
+  --fs-base:    1rem;        /* 16px */
+  --fs-md:      1.0625rem;   /* 17px */
+  --fs-lg:      1.125rem;    /* 18px */
+  --fs-xl:      1.3125rem;   /* 21px */
+  --fs-2xl:     1.5rem;      /* 24px */
+  --fs-3xl:     1.875rem;    /* 30px */
+  --fs-4xl:     2.25rem;     /* 36px */
+  --fs-5xl:     2.75rem;     /* 44px */
+  --fs-display: 3rem;        /* 48px */
+
+  /* Nav-specific */
+  --nav-label-size:   var(--fs-sm);   /* 15px */
+  --nav-row-height:   80px;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: "Segoe UI", Arial, Helvetica, sans-serif;
+  --font-mono: "Courier New", Courier, monospace;
+}
+
+body {
+  background: #ffffff;
+  color: var(--foreground);
+  font-family: "Segoe UI", Arial, Helvetica, sans-serif;
+  font-size: var(--fs-base);
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+/* ── Shared typography utility classes ────────────────────── */
+
+/* Used by MegaNav desktop tab labels */
+.nav-tab-label {
+  font-size: var(--nav-label-size);
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+/* Used by section headings (h2) */
+.section-heading {
+  font-size: var(--fs-4xl);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+}
+
+/* Used by product card titles */
+.product-title {
+  font-size: var(--fs-md);
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+/* Used by filter group headings */
+.filter-heading {
+  font-size: var(--fs-sm);
+  font-weight: 600;
+}
+
+/* Used by filter option labels */
+.filter-option {
+  font-size: var(--fs-xs);
+  line-height: 1.5;
+}
+
+/* Used by FAQ questions */
+.faq-question {
+  font-size: var(--fs-md);
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+/* Used by FAQ answers */
+.faq-answer {
+  font-size: var(--fs-sm);
+  line-height: 1.75;
+}
+
+/* Used by breadcrumbs */
+.breadcrumb-text {
+  font-size: var(--fs-xs);
+  line-height: 1.5;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

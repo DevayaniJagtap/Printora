@@ -1,0 +1,272 @@
+[33me3d4742[m[33m ([m[1;36mHEAD[m[33m -> [m[1;32mmain[m[33m)[m Complete Printora UI improvements and admin dashboard updates
+ AGENTS.md                                          |   1 [32m+[m
+ README.md                                          |   2 [32m+[m[31m-[m
+ actions/admin/activity.ts                          |  82 [32m++++[m
+ actions/admin/analytics.ts                         |  98 [32m+++++[m
+ actions/admin/auth.ts                              | 181 [32m++++++++[m
+ actions/admin/categories.ts                        |  31 [32m++[m
+ actions/admin/dashboard.ts                         | 206 [32m+++++++++[m
+ actions/admin/notifications.ts                     |  95 [32m++++[m
+ actions/admin/orders.ts                            | 207 [32m+++++++++[m
+ actions/admin/payments.ts                          | 101 [32m+++++[m
+ actions/admin/productImages.ts                     |  95 [32m++++[m
+ actions/admin/products.ts                          | 366 [32m++++++++++++++++[m
+ actions/admin/settings.ts                          |  79 [32m++++[m
+ actions/admin/users.ts                             | 203 [32m+++++++++[m
+ actions/cart.ts                                    |  14 [32m+[m[31m-[m
+ actions/catalog.ts                                 | 195 [32m++++++++[m[31m-[m
+ actions/order.ts                                   |   3 [32m+[m
+ actions/upload.ts                                  |  37 [32m+[m[31m-[m
+ actions/user.ts                                    |  29 [32m+[m[31m-[m
+ app/{ => (customer)}/account/addresses/page.tsx    |   0
+ app/{ => (customer)}/account/edit/page.tsx         |   0
+ app/{ => (customer)}/account/orders/page.tsx       |   0
+ app/{ => (customer)}/account/page.tsx              |   0
+ app/{ => (customer)}/account/payments/page.tsx     |   0
+ app/{ => (customer)}/cart/page.tsx                 |   0
+ app/{ => (customer)}/category/[slug]/page.tsx      |   0
+ app/{ => (customer)}/checkout/address/page.tsx     |   0
+ app/{ => (customer)}/checkout/layout.tsx           |   0
+ app/{ => (customer)}/checkout/page.tsx             |   0
+ app/{ => (customer)}/checkout/payment/page.tsx     |   0
+ app/{ => (customer)}/checkout/review/page.tsx      |   0
+ app/{ => (customer)}/clothing-bags/[slug]/page.tsx |   2 [32m+[m[31m-[m
+ app/{ => (customer)}/clothing/polo-shirts/page.tsx |   0
+ app/{ => (customer)}/customize/[slug]/page.tsx     |   0
+ app/(customer)/dashboard/page.tsx                  |   7 [32m+[m
+ app/(customer)/dashboard/productsData.ts           | 256 [32m+++++++++++[m
+ app/{ => (customer)}/drinkware/[slug]/page.tsx     |   0
+ app/{ => (customer)}/favourites/page.tsx           |   0
+ app/{ => (customer)}/forgot-password/page.tsx      |   2 [32m+[m[31m-[m
+ app/{ => (customer)}/gifts/[slug]/page.tsx         |   0
+ .../labels-packaging/[slug]/page.tsx               |   0
+ app/(customer)/layout.tsx                          | 177 [32m++++++++[m
+ app/{ => (customer)}/order-success/page.tsx        |   0
+ app/(customer)/page.tsx                            |  32 [32m++[m
+ app/{ => (customer)}/pens/[slug]/page.tsx          |   0
+ app/{ => (customer)}/products/[slug]/page.tsx      |   0
+ .../custom-dress-shirts/DressShirtCatalog.tsx      |   0
+ .../products/custom-dress-shirts/[slug]/page.tsx   |   0
+ .../products/custom-dress-shirts/page.tsx          |   0
+ .../components/ProductBreadcrumbs.tsx              |   0
+ .../components/ProductCarousel.tsx                 |   0
+ .../components/ProductDetailTabs.tsx               |   0
+ .../components/ProductGallery.tsx                  |   0
+ .../components/ProductPurchasePanel.tsx            |  37 [32m+[m[31m-[m
+ .../components/ReviewsSection.tsx                  |   0
+ .../components/SizeGuideModal.tsx                  |   0
+ .../products/custom-polo-tshirt/customPoloData.ts  |   0
+ .../products/custom-polo-tshirt/page.tsx           |   0
+ .../products/custom-polo-tshirts/page.tsx          |   0
+ .../components/ELBCustomization.tsx                |  32 [32m+[m[31m-[m
+ .../components/ELBDetailsTabs.tsx                  |   0
+ .../components/ELBFAQSection.tsx                   |   0
+ .../embroidered-laptop-bags/components/ELBFBT.tsx  |   0
+ .../components/ELBGallery.tsx                      |   0
+ .../components/ELBPopularTemplates.tsx             |   0
+ .../components/ELBRelatedProducts.tsx              |   0
+ .../components/ELBReviews.tsx                      |   0
+ .../components/ELBSpecsDrawer.tsx                  |   0
+ .../embroideredLaptopBagData.ts                    |   0
+ .../products/embroidered-laptop-bags/page.tsx      |   0
+ .../visiting-cards/components/FAQSection.tsx       |   0
+ .../visiting-cards/components/ReviewsSection.tsx   |   0
+ .../visiting-cards/components/TemplateCarousel.tsx |   0
+ .../visiting-cards/components/VCConfigurator.tsx   |  19 [32m+[m[31m-[m
+ .../visiting-cards/components/VCDetailTabs.tsx     |   0
+ .../visiting-cards/components/VCGallery.tsx        |   0
+ .../components/VCProductOptionsDrawer.tsx          |   0
+ .../visiting-cards/components/VCSpecsDrawer.tsx    |   0
+ .../products/visiting-cards/page.tsx               |   2 [32m+[m[31m-[m
+ .../products/visiting-cards/visitingCardsData.ts   |  10 [32m+[m[31m-[m
+ app/{ => (customer)}/reset-password/page.tsx       |   2 [32m+[m[31m-[m
+ app/{ => (customer)}/samples/page.tsx              |   0
+ app/{ => (customer)}/signin/page.tsx               |   2 [32m+[m[31m-[m
+ .../signs-marketing/[slug]/page.tsx                |   0
+ app/{ => (customer)}/signup/page.tsx               |   2 [32m+[m[31m-[m
+ .../umbrellas-rainwear/[slug]/page.tsx             |   4 [32m+[m[31m-[m
+ app/admin/(auth)/forgot-password/page.tsx          |  25 [32m++[m
+ app/admin/(auth)/layout.tsx                        |  30 [32m++[m
+ app/admin/(auth)/login/page.tsx                    |  16 [32m+[m
+ app/admin/(auth)/register/page.tsx                 |  28 [32m++[m
+ app/admin/(auth)/reset-password/page.tsx           |  16 [32m+[m
+ app/admin/(protected)/activity/page.tsx            | 108 [32m+++++[m
+ app/admin/(protected)/analytics/page.tsx           |  74 [32m++++[m
+ app/admin/(protected)/categories/page.tsx          |  61 [32m+++[m
+ app/admin/(protected)/dashboard/page.tsx           |   6 [32m+[m
+ app/admin/(protected)/layout.tsx                   |  35 [32m++[m
+ app/admin/(protected)/notifications/page.tsx       |  87 [32m++++[m
+ app/admin/(protected)/orders/[orderId]/page.tsx    | 127 [32m++++++[m
+ app/admin/(protected)/orders/page.tsx              | 180 [32m++++++++[m
+ app/admin/(protected)/page.tsx                     | 190 [32m++++++++[m
+ app/admin/(protected)/payments/page.tsx            | 117 [32m+++++[m
+ .../[categorySlug]/[productId]/edit/page.tsx       |  28 [32m++[m
+ app/admin/(protected)/products/new/page.tsx        |  13 [32m+[m
+ app/admin/(protected)/products/page.tsx            | 224 [32m++++++++++[m
+ app/admin/(protected)/profile/page.tsx             | 143 [32m++++++[m
+ app/admin/(protected)/settings/page.tsx            | 164 [32m+++++++[m
+ app/admin/(protected)/users/[userId]/page.tsx      |  42 [32m++[m
+ app/admin/(protected)/users/page.tsx               | 219 [32m++++++++++[m
+ app/admin/error.tsx                                |  27 [32m++[m
+ app/admin/loading.tsx                              |   7 [32m+[m
+ app/components/CategoryFilter.tsx                  |   2 [32m+[m[31m-[m
+ app/components/ColorFilter.tsx                     |   2 [32m+[m[31m-[m
+ app/components/DeliveryFilter.tsx                  |   2 [32m+[m[31m-[m
+ app/components/ExploreCategoriesSection.tsx        |   2 [32m+[m[31m-[m
+ app/components/FiltersSidebar.tsx                  |   2 [32m+[m[31m-[m
+ app/components/HomePageClient.tsx                  |  19 [32m+[m[31m-[m
+ app/components/PopularProductsCarousel.tsx         |  56 [32m+[m[31m--[m
+ app/components/PriceFilter.tsx                     |   2 [32m+[m[31m-[m
+ app/components/ProductGrid.tsx                     |   6 [32m+[m[31m-[m
+ app/components/TrendingProductsCarousel.tsx        |  61 [32m+[m[31m--[m
+ app/components/auth/SignInForm.tsx                 |   9 [32m+[m[31m-[m
+ app/components/navData.ts                          |  46 [32m+[m[31m-[m
+ app/components/templates/AccessoriesTemplate.tsx   |  18 [32m+[m[31m-[m
+ app/components/templates/ApparelTemplate.tsx       |   8 [32m+[m[31m-[m
+ app/components/templates/PrintingTemplate.tsx      |  25 [32m+[m[31m-[m
+ app/components/templates/PromoTemplate.tsx         |  18 [32m+[m[31m-[m
+ app/dashboard/page.tsx                             | 479 [31m---------------------[m
+ app/dashboard/productsData.ts                      | 356 [31m---------------[m
+ app/data/products/custom-caps.ts                   | 139 [31m------[m
+ app/data/products/custom-polo-tshirt.ts            |   2 [32m+[m[31m-[m
+ app/data/products/customDressShirts.ts             |   2 [32m+[m[31m-[m
+ app/data/products/single-fold-umbrellas.ts         | 120 [31m------[m
+ app/data/products/two-fold-umbrellas.ts            | 162 [31m-------[m
+ app/data/products/visiting-cards.ts                |   5 [32m+[m[31m-[m
+ app/data/templateMapping.ts                        |  10 [32m+[m[31m-[m
+ app/layout.tsx                                     | 176 [32m+[m[31m-------[m
+ app/page.tsx                                       |  17 [31m-[m
+ .../custom-caps/components/CapSizeChartModal.tsx   | 156 [31m-------[m
+ .../custom-caps/components/CapsCustomization.tsx   | 348 [31m---------------[m
+ .../custom-caps/components/CapsGallery.tsx         |  96 [31m-----[m
+ .../components/CapsProductDetailsTabs.tsx          | 272 [31m------------[m
+ .../custom-caps/components/CapsSpecsDrawer.tsx     | 271 [31m------------[m
+ .../custom-caps/components/DeliveryGuidelines.tsx  |  31 [31m--[m
+ .../custom-caps/components/FAQAccordion.tsx        |  60 [31m---[m
+ .../components/FrequentlyBoughtTogether.tsx        |  12 [31m-[m
+ .../custom-caps/components/ProductInfo.tsx         |  35 [31m--[m
+ .../custom-caps/components/RelatedProducts.tsx     |  12 [31m-[m
+ .../custom-caps/components/ReviewsSection.tsx      | 187 [31m--------[m
+ app/products/custom-caps/customCapsData.ts         | 264 [31m------------[m
+ app/products/custom-caps/page.tsx                  | 215 [31m---------[m
+ .../components/UmbrellaCustomization.tsx           | 381 [31m----------------[m
+ .../components/UmbrellaDetailsTabs.tsx             | 189 [31m--------[m
+ .../components/UmbrellaFAQSection.tsx              |  54 [31m---[m
+ .../components/UmbrellaFBT.tsx                     |  12 [31m-[m
+ .../components/UmbrellaGallery.tsx                 |  97 [31m-----[m
+ .../components/UmbrellaPrintOptions.tsx            | 181 [31m--------[m
+ .../components/UmbrellaRelatedProducts.tsx         |  12 [31m-[m
+ .../components/UmbrellaReviews.tsx                 | 167 [31m-------[m
+ .../components/UmbrellaSpecsDrawer.tsx             | 258 [31m-----------[m
+ app/products/single-fold-umbrellas/page.tsx        | 304 [31m-------------[m
+ .../singleFoldUmbrellaData.ts                      | 361 [31m----------------[m
+ .../components/TFUCustomization.tsx                | 298 [31m-------------[m
+ .../components/TFUDetailsTabs.tsx                  | 186 [31m--------[m
+ .../components/TFUFAQSection.tsx                   |  54 [31m---[m
+ .../two-fold-umbrellas/components/TFUFBT.tsx       |  12 [31m-[m
+ .../two-fold-umbrellas/components/TFUGallery.tsx   | 103 [31m-----[m
+ .../components/TFUPrintOptions.tsx                 | 138 [31m------[m
+ .../components/TFURelatedProducts.tsx              |  12 [31m-[m
+ .../two-fold-umbrellas/components/TFUReviews.tsx   | 165 [31m-------[m
+ .../components/TFUSpecsDrawer.tsx                  | 257 [31m-----------[m
+ app/products/two-fold-umbrellas/page.tsx           |  16 [31m-[m
+ .../two-fold-umbrellas/twoFoldUmbrellaData.ts      | 377 [31m----------------[m
+ components/admin/ChangePasswordForm.tsx            |  89 [32m++++[m
+ components/admin/ConfirmDialog.tsx                 |  53 [32m+++[m
+ components/admin/ImageUploadField.tsx              | 138 [32m++++++[m
+ components/admin/OrderStatusBadge.tsx              |  18 [32m+[m
+ components/admin/OrderStatusControl.tsx            |  57 [32m+++[m
+ components/admin/Pagination.tsx                    |  48 [32m+++[m
+ components/admin/PaymentStatusBadge.tsx            |  16 [32m+[m
+ components/admin/ProductForm.tsx                   | 235 [32m++++++++++[m
+ components/admin/UserAccountControls.tsx           | 154 [32m+++++++[m
+ components/admin/UserEditForm.tsx                  | 100 [32m+++++[m
+ components/admin/auth/AdminAuthCard.tsx            |  39 [32m++[m
+ components/admin/auth/AdminForgotPasswordForm.tsx  |  95 [32m++++[m
+ components/admin/auth/AdminLoginForm.tsx           | 111 [32m+++++[m
+ components/admin/auth/AdminRegisterForm.tsx        | 160 [32m+++++++[m
+ components/admin/auth/AdminRegisterGate.tsx        |  50 [32m+++[m
+ components/admin/auth/AdminResetPasswordForm.tsx   | 168 [32m++++++++[m
+ components/admin/layout/AdminSidebar.tsx           |  85 [32m++++[m
+ components/admin/layout/AdminTopbar.tsx            |  93 [32m++++[m
+ components/cart/QuickAddToCartButton.tsx           |  13 [32m+[m[31m-[m
+ components/category/UniversalCategoryPage.tsx      |  12 [32m+[m[31m-[m
+ components/customize/UniversalCustomizer.tsx       |  39 [32m+[m[31m-[m
+ data/product-pages.json                            |   2 [32m+[m[31m-[m
+ lib/addToCartFlow.ts                               |  86 [32m++++[m
+ lib/admin.ts                                       |  21 [32m+[m
+ lib/invoice.ts                                     | 225 [32m++++++++[m[31m--[m
+ lib/order-status-options.ts                        |   9 [32m+[m
+ lib/recentlyViewedRegistry.ts                      |  34 [32m+[m[31m-[m
+ lib/session.ts                                     |  98 [32m++++[m[31m-[m
+ lib/uploadIfNeeded.ts                              |  13 [32m+[m[31m-[m
+ models/ActivityLog.ts                              |  33 [32m++[m
+ models/Category.ts                                 |   8 [32m+[m
+ models/Order.ts                                    |  15 [32m+[m[31m-[m
+ models/Settings.ts                                 |  33 [32m++[m
+ models/User.ts                                     |  81 [32m+++[m[31m-[m
+ package-lock.json                                  | 246 [32m+++++++++++[m
+ package.json                                       |   2 [32m+[m
+ proxy.ts                                           |  60 [32m+++[m
+ public/_logo-preview.html                          |  83 [32m++++[m
+ public/images/bags/bag-1.jpg.jpg                   | Bin [31m0[m -> [32m481007[m bytes
+ public/images/bags/bag-2.jpg.jpg                   | Bin [31m0[m -> [32m438406[m bytes
+ public/images/bags/bag-3.jpg.jpg                   | Bin [31m0[m -> [32m295067[m bytes
+ public/images/bottles/bottle-1.jpg.jpg             | Bin [31m0[m -> [32m450138[m bytes
+ public/images/bottles/bottle-2.jpg.jpg             | Bin [31m0[m -> [32m297717[m bytes
+ public/images/bottles/bottle-3.jpg.jpg             | Bin [31m0[m -> [32m336640[m bytes
+ .../images/browse-products/apron-starter-kit.jpg   | Bin [31m0[m -> [32m1110332[m bytes
+ public/images/browse-products/chef-aprons.jpg      | Bin [31m0[m -> [32m2291467[m bytes
+ .../images/browse-products/classic-tote-bags.jpg   | Bin [31m0[m -> [32m982468[m bytes
+ public/images/browse-products/corporate-mugs.jpg   | Bin [31m0[m -> [32m590244[m bytes
+ public/images/browse-products/embroidered-caps.jpg | Bin [31m0[m -> [32m2814357[m bytes
+ .../browse-products/event-merchandise-tote-set.jpg | Bin [31m0[m -> [32m2187269[m bytes
+ .../browse-products/executive-polo-bundle.jpg      | Bin [31m0[m -> [32m1945497[m bytes
+ public/images/browse-products/gift-mug-duo.jpg     | Bin [31m0[m -> [32m1561570[m bytes
+ .../browse-products/heavy-canvas-tote-bags.jpg     | Bin [31m0[m -> [32m1666015[m bytes
+ public/images/browse-products/kitchen-aprons.jpg   | Bin [31m0[m -> [32m1852799[m bytes
+ public/images/browse-products/led-keychains.jpg    | Bin [31m0[m -> [32m111186[m bytes
+ .../images/browse-products/mens-polo-tshirts.jpg   | Bin [31m0[m -> [32m2417026[m bytes
+ .../browse-products/metal-logo-keychains.jpg       | Bin [31m0[m -> [32m6513631[m bytes
+ .../browse-products/premium-polo-tshirts.jpg       | Bin [31m0[m -> [32m2027799[m bytes
+ public/images/browse-products/printed-caps.jpg     | Bin [31m0[m -> [32m1070237[m bytes
+ .../printed-polos-multi-location.jpg               | Bin [31m0[m -> [32m2031312[m bytes
+ .../images/browse-products/womens-polo-tshirts.jpg | Bin [31m0[m -> [32m634711[m bytes
+ public/images/caps/cap-front-1.jpg.jpg             | Bin [31m0[m -> [32m1178385[m bytes
+ public/images/caps/cap-model-1.jpg.jpg             | Bin [31m0[m -> [32m449822[m bytes
+ public/images/caps/cap-side-1.jpg.jpg              | Bin [31m0[m -> [32m443923[m bytes
+ public/images/caps/navy-cap.jpg.jpg                | Bin [31m0[m -> [32m337188[m bytes
+ public/images/caps/white-cap.jpg.jpg               | Bin [31m0[m -> [32m273563[m bytes
+ public/images/cards/business-card-1.jpg.jpg        | Bin [31m0[m -> [32m175585[m bytes
+ public/images/cards/business-card-2.jpg.jpg        | Bin [31m0[m -> [32m588067[m bytes
+ public/images/cards/business-card-3.jpg.jpg        | Bin [31m0[m -> [32m396389[m bytes
+ public/images/clothing-caps-bags/apron.jpg         | Bin [31m0[m -> [32m3707045[m bytes
+ public/images/clothing-caps-bags/backpack.jpg      | Bin [31m0[m -> [32m1492855[m bytes
+ public/images/clothing-caps-bags/beanie.jpg        | Bin [31m0[m -> [32m394523[m bytes
+ public/images/clothing-caps-bags/bucket-hat.jpg    | Bin [31m0[m -> [32m2151023[m bytes
+ .../clothing-caps-bags/corporate-uniform.jpg       | Bin [31m0[m -> [32m650837[m bytes
+ public/images/clothing-caps-bags/custom-cap.jpg    | Bin [31m0[m -> [32m1070237[m bytes
+ .../clothing-caps-bags/custom-dress-shirt.jpg      | Bin [31m0[m -> [32m1164321[m bytes
+ public/images/clothing-caps-bags/duffle-bag.jpg    | Bin [31m0[m -> [32m1054997[m bytes
+ .../clothing-caps-bags/embroidered-laptop-bag.jpg  | Bin [31m0[m -> [32m1502442[m bytes
+ .../clothing-caps-bags/embroidered-shirt.jpg       | Bin [31m0[m -> [32m3027160[m bytes
+ .../clothing-caps-bags/full-sleeve-tshirt.jpg      | Bin [31m0[m -> [32m449546[m bytes
+ public/images/clothing-caps-bags/hoodie.jpg        | Bin [31m0[m -> [32m2674576[m bytes
+ public/images/clothing-caps-bags/laptop-bag.jpg    | Bin [31m0[m -> [32m2065943[m bytes
+ public/images/clothing-caps-bags/polo-tshirt.jpg   | Bin [31m0[m -> [32m1730290[m bytes
+ public/images/clothing-caps-bags/sports-jersey.jpg | Bin [31m0[m -> [32m3854609[m bytes
+ public/images/clothing-caps-bags/travel-bag.jpg    | Bin [31m0[m -> [32m13746596[m bytes
+ public/images/drinkware/ceramic-mugs.jpg           | Bin [31m0[m -> [32m2609799[m bytes
+ public/images/drinkware/enamel-mugs.jpg            | Bin [31m0[m -> [32m4123646[m bytes
+ public/images/drinkware/infuser-bottles.jpg        | Bin [31m0[m -> [32m263970[m bytes
+ public/images/drinkware/magic-colour-mugs.jpg      | Bin [31m0[m -> [32m1613403[m bytes
+ public/images/drinkware/plastic-sports-bottles.jpg | Bin [31m0[m -> [32m1284126[m bytes
+ public/images/drinkware/sippy-cups.jpg             | Bin [31m0[m -> [32m714280[m bytes
+ .../images/drinkware/stainless-steel-bottles.jpg   | Bin [31m0[m -> [32m1586269[m bytes
+ public/images/drinkware/travel-mugs.jpg            | Bin [31m0[m -> [32m2117973[m bytes
+ public/images/drinkware/tumblers.jpg               | Bin [31m0[m -> [32m231293[m bytes
+ public/images/drinkware/vacuum-flasks.jpg          | Bin [31m0[m -> [32m1009191[m bytes
+ public/images/gifts-and-albums/award-trophies.jpg  | Bin [31m0[m -> [32m3568513[m bytes
+ .../gifts-and-albums/branded-merchandise.jpg       | Bin [31m0[m -> [32m3532622[m bytes
+ public/images/gifts-and-albums/canvas-prints.jpg   | Bin [31m0[m -> [32m2718977[m bytes
+ .../images/gifts-and-albums/desk-accessories.jpg   | Bin [31m0[m -> 

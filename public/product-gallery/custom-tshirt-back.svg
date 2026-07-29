@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 900" role="img" aria-labelledby="title desc">
+  <title id="title">Custom T-shirt Back</title>
+  <desc id="desc">Illustration of a custom t-shirt back design.</desc>
+  <rect width="900" height="900" rx="32" fill="#f1f5f9"/>
+  <path d="M190 220c0-40 15-70 60-70h340c45 0 60 30 60 70v120c0 35-25 50-55 50H245c-30 0-55-15-55-50V220Z" fill="#ffffff" stroke="#cbd5e1" stroke-width="18"/>
+  <path d="M290 190c0-30 20-55 50-55h190c30 0 50 25 50 55v60H290v-60Z" fill="#f8fafc" stroke="#cbd5e1" stroke-width="14"/>
+  <rect x="285" y="360" width="330" height="220" rx="30" fill="#e2e8f0" stroke="#94a3b8" stroke-width="10"/>
+  <path d="M380 420c0-20 20-30 35-30h70c15 0 35 10 35 30v90c0 20-20 30-35 30h-70c-15 0-35-10-35-30V420Z" fill="#c7d2fe" stroke="#6366f1" stroke-width="12"/>
+  <text x="450" y="480" fill="#1e293b" font-size="52" font-weight="700" text-anchor="middle" font-family="Arial, sans-serif">Your Logo</text>
+  <text x="450" y="620" fill="#475569" font-size="36" text-anchor="middle" font-family="Arial, sans-serif">Back Customization</text>
+</svg>

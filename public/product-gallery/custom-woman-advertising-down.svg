@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 900" role="img" aria-labelledby="title desc">
+  <title id="title">Woman Wearing Custom Advertising T-shirt</title>
+  <desc id="desc">Illustration of a woman wearing a custom advertising t-shirt with promotional artwork.</desc>
+  <rect width="900" height="900" rx="28" fill="#eef2ff"/>
+  <circle cx="450" cy="150" r="120" fill="#ffd8b5"/>
+  <path d="M360 140c18-36 84-36 102 0" fill="#111827"/>
+  <path d="M360 140c0 36 30 60 51 70 21-10 51-34 51-70" fill="#111827"/>
+  <path d="M320 225c24 28 60 48 110 48s86-20 110-48" fill="#f8fafc"/>
+  <path d="M270 300c0 0 35 80 80 100 45 20 100 20 150 20s105 0 150-20c45-20 80-100 80-100" fill="#ec4899"/>
+  <path d="M270 300c0 0 35 80 80 100 45 20 100 20 150 20s105 0 150-20c45-20 80-100 80-100" stroke="#9d174d" stroke-width="10" fill="none"/>
+  <path d="M240 460c0 0 70 160 80 220 10 55 40 80 100 80s105-25 120-70 80-230 80-230" fill="#1e293b"/>
+  <path d="M300 640h300a30 30 0 0 1 30 30v40a30 30 0 0 1-30 30H300a30 30 0 0 1-30-30v-40a30 30 0 0 1 30-30Z" fill="#ffffff"/>
+  <path d="M340 650h220v40H340z" fill="#2563eb"/>
+  <text x="450" y="678" fill="#fff" font-size="44" font-weight="700" text-anchor="middle" font-family="Inter, Arial, sans-serif">AD</text>
+  <text x="450" y="730" fill="#0f172a" font-size="50" font-weight="700" text-anchor="middle" font-family="Inter, Arial, sans-serif">Custom Tee</text>
+  <text x="450" y="820" fill="#334155" font-size="32" text-anchor="middle" font-family="Inter, Arial, sans-serif">Promotional design</text>
+</svg>

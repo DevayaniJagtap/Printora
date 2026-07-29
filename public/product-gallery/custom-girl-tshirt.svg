@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 900" role="img" aria-labelledby="title desc">
+  <title id="title">Custom Girl T-shirt</title>
+  <desc id="desc">Illustration of a girl wearing a customizable t-shirt.</desc>
+  <rect width="900" height="900" rx="28" fill="#eef2ff"/>
+  <circle cx="450" cy="150" r="120" fill="#f9d7a0"/>
+  <path d="M340 150c20-40 100-40 120 0v50c-20 20-40 35-60 35s-40-15-60-35v-50Z" fill="#1f2937"/>
+  <path d="M310 250c0 0 50 70 120 70s120-70 120-70v130c0 30-10 75-70 75s-70-45-70-75V315c0 0-20 55-70 55s-70-55-70-55V250Z" fill="#ec4899"/>
+  <path d="M320 385c0 0 60 40 130 40s130-40 130-40" fill="none" stroke="#111827" stroke-width="18" stroke-linecap="round"/>
+  <path d="M390 210c0 0 30 22 60 22s60-22 60-22" fill="none" stroke="#fff" stroke-width="12" stroke-linecap="round" opacity="0.8"/>
+  <path d="M360 250c0 0 20 22 50 22s50-22 50-22" fill="none" stroke="#fff" stroke-width="12" stroke-linecap="round" opacity="0.7"/>
+  <path d="M440 130c0 0-12 16-20 16s-20-16-20-16" fill="none" stroke="#111827" stroke-width="12" stroke-linecap="round"/>
+  <path d="M450 320c0 0 0 45 20 45s20-45 20-45" fill="#fde68a"/>
+  <circle cx="440" cy="135" r="12" fill="#111827"/>
+  <circle cx="470" cy="135" r="12" fill="#111827"/>
+  <path d="M420 170c18 10 40 10 58 0" fill="none" stroke="#111827" stroke-width="10" stroke-linecap="round"/>
+  <text x="450" y="780" fill="#111827" font-size="68" font-weight="700" text-anchor="middle" font-family="Inter, Arial, sans-serif">Girl</text>
+  <text x="450" y="840" fill="#334155" font-size="38" text-anchor="middle" font-family="Inter, Arial, sans-serif">Custom T-shirt</text>
+</svg>
