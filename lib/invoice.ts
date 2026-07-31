@@ -9,6 +9,7 @@
 import { jsPDF } from 'jspdf';
 import autoTable from 'jspdf-autotable';
 import { formatEstimatedDelivery } from '@/lib/checkout';
+import { PRINTORA_LOGO_PNG_BASE64 } from '@/lib/printoraLogoBase64';
 import type { Order } from '@/types/order';
 import type { PaymentInfo } from '@/types/payment';
 
@@ -42,18 +43,11 @@ function formatPaymentMethod(payment: PaymentInfo): string {
   }
 }
 
-/** Draws the Printora brand mark (blue badge + wordmark) — no separate logo image asset exists in the project. */
+/** Draws the real Printora logo (printora-logo.png) into the PDF header. */
 function drawLogo(doc: jsPDF, x: number, y: number) {
-  doc.setFillColor(...BRAND_BLUE);
-  doc.roundedRect(x, y, 10, 10, 2, 2, 'F');
-  doc.setFont('helvetica', 'bold');
-  doc.setFontSize(9);
-  doc.setTextColor(255, 255, 255);
-  doc.text('PR', x + 5, y + 6.8, { align: 'center' });
-
-  doc.setTextColor(...INK);
-  doc.setFontSize(16);
-  doc.text('Printora', x + 14, y + 7.5);
+  const width = 34;
+  const height = width / (608 / 192); // matches the source PNG's aspect ratio
+  doc.addImage(PRINTORA_LOGO_PNG_BASE64, 'PNG', x, y, width, height);
 }
 
 /** Builds the A4 invoice PDF for an order and returns the jsPDF document (not yet saved). */

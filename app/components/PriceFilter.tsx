@@ -1,9 +1,7 @@
-import type { PriceRange } from '../(customer)/dashboard/productsData';
-
 type PriceFilterProps = {
-  options: PriceRange[];
-  selected: PriceRange[];
-  onToggle: (value: PriceRange) => void;
+  options: string[];
+  selected: string[];
+  onToggle: (value: string) => void;
 };
 
 export default function PriceFilter({ options, selected, onToggle }: PriceFilterProps) {

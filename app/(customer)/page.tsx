@@ -1,4 +1,9 @@
-import { getExploreCategoryTiles, getMostPopularProducts, getTrendingProducts } from '@/actions/catalog';
+import {
+  getExploreCategoryTiles,
+  getMostPopularProducts,
+  getTrendingProducts,
+  getBrowseCatalogProducts,
+} from '@/actions/catalog';
 import HomePageClient from '../components/HomePageClient';
 
 // Forces this route to render fresh on every request rather than being
@@ -11,9 +16,10 @@ const EXPLORE_PRODUCT_COUNT = 8;
 const CAROUSEL_PRODUCT_COUNT = 6;
 
 export default async function Home() {
-  const [exploreProducts, popularProducts] = await Promise.all([
+  const [exploreProducts, popularProducts, browseProducts] = await Promise.all([
     getExploreCategoryTiles(EXPLORE_PRODUCT_COUNT),
     getMostPopularProducts(CAROUSEL_PRODUCT_COUNT),
+    getBrowseCatalogProducts(),
   ]);
   // Fetched after popularProducts so its random fallback can avoid
   // repeating whatever "Most Popular" already picked (see getTrendingProducts).
@@ -27,6 +33,7 @@ export default async function Home() {
       exploreProducts={exploreProducts}
       popularProducts={popularProducts}
       trendingProducts={trendingProducts}
+      browseProducts={browseProducts}
     />
   );
 }

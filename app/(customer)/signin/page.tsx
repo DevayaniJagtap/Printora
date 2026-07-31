@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import Image from 'next/image';
 import { CheckCircle2, Zap, Package, Building2, Printer } from 'lucide-react';
 import SignInForm from '../../components/auth/SignInForm';
 
@@ -58,11 +59,8 @@ export default function SignInPage() {
         <div className="relative z-10 flex h-full flex-col justify-between p-10 xl:p-12">
 
           {/* Logo */}
-          <Link href="/" className="flex items-center gap-2.5">
-            <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-white/20 text-[13px] font-bold text-white ring-1 ring-white/30 backdrop-blur-sm">
-              PR
-            </div>
-            <span className="text-[20px] font-bold tracking-tight text-white">Printora</span>
+          <Link href="/" className="flex items-center">
+            <Image src="/logo/printora-logo-white.png" alt="Printora" width={608} height={192} className="h-8 w-auto object-contain" />
           </Link>
 
           {/* Central block */}
@@ -116,11 +114,8 @@ export default function SignInPage() {
         <div className="w-full max-w-[460px]">
 
           {/* Mobile-only logo — hidden on lg where left panel shows */}
-          <Link href="/" className="mb-8 flex items-center gap-2.5 lg:hidden">
-            <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#2563EB] text-[13px] font-bold text-white shadow-sm">
-              PR
-            </div>
-            <span className="text-[20px] font-bold tracking-tight text-[#0F172A]">Printora</span>
+          <Link href="/" className="mb-8 flex items-center lg:hidden">
+            <Image src="/logo/printora-logo.png" alt="Printora" width={608} height={192} className="h-8 w-auto object-contain" />
           </Link>
 
           {/* Auth card */}
@@ -129,9 +124,7 @@ export default function SignInPage() {
             {/* Card header */}
             <div className="mb-7">
               <div className="mb-3 flex items-center gap-2">
-                <div className="hidden h-7 w-7 items-center justify-center rounded-lg bg-[#2563EB] text-[11px] font-bold text-white lg:flex">
-                  PR
-                </div>
+                <Image src="/logo/printora-icon.png" alt="" width={512} height={512} className="hidden h-7 w-7 object-contain lg:block" />
                 <span className="text-[12px] font-semibold uppercase tracking-[0.15em] text-[#2563EB]">
                   Printora
                 </span>

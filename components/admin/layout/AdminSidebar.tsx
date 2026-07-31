@@ -1,6 +1,7 @@
 'use client';
 
 import Link from 'next/link';
+import Image from 'next/image';
 import { usePathname } from 'next/navigation';
 import {
   LayoutDashboard,
@@ -11,7 +12,6 @@ import {
   BarChart3,
   Settings,
   LogOut,
-  ShieldCheck,
 } from 'lucide-react';
 import { adminSignOut } from '@/actions/admin/auth';
 
@@ -37,9 +37,7 @@ export default function AdminSidebar() {
     <aside className="flex h-screen w-64 flex-none flex-col bg-[#0F172A] text-slate-300">
       {/* Brand */}
       <div className="flex items-center gap-2.5 px-6 py-6">
-        <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-blue-500 to-blue-700 text-white shadow-lg shadow-blue-900/40">
-          <ShieldCheck className="h-4.5 w-4.5" />
-        </div>
+        <Image src="/logo/printora-icon.png" alt="" width={512} height={512} className="h-9 w-9 object-contain" />
         <div>
           <p className="text-[15px] font-bold leading-tight text-white">Printora</p>
           <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-blue-400">Admin</p>

@@ -1,11 +1,22 @@
 import Link from 'next/link';
+import Image from 'next/image';
 import { Heart } from 'lucide-react';
-import type { ProductCatalogItem, ProductCategory } from '../(customer)/dashboard/productsData';
+import type { BrowseCatalogProduct } from '@/actions/catalog';
+import { shimmerBlurDataURL } from '@/lib/imagePlaceholder';
 
 type ProductGridProps = {
-  products: ProductCatalogItem[];
-  visibleCategories: ProductCategory[];
+  products: BrowseCatalogProduct[];
+  visibleCategories: string[];
 };
+
+const IMAGE_SIZES = '(max-width: 639px) 100vw, (max-width: 1279px) 50vw, 33vw';
+
+function colorSummary(product: BrowseCatalogProduct): string | null {
+  const colors = product.colors ?? [];
+  if (colors.length === 0) return null;
+  if (colors.length === 1) return colors[0].name;
+  return `${colors[0].name} +${colors.length - 1}`;
+}
 
 export default function ProductGrid({ products, visibleCategories }: ProductGridProps) {
   return (
@@ -48,29 +59,37 @@ export default function ProductGrid({ products, visibleCategories }: ProductGrid
                 <Heart className="h-4 w-4" />
               </button>
 
-              <div className="h-[220px] w-full overflow-hidden rounded-[24px]">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
-                  src={product.image}
+              <div className="relative h-[220px] w-full overflow-hidden rounded-[24px]">
+                <Image
+                  src={product.imageUrl}
                   alt={product.name}
-                  className="h-full w-full object-cover object-center transition duration-300 group-hover:scale-105"
+                  fill
+                  sizes={IMAGE_SIZES}
+                  loading="lazy"
+                  placeholder="blur"
+                  blurDataURL={shimmerBlurDataURL()}
+                  className="object-cover object-center transition duration-300 group-hover:scale-105"
                 />
               </div>
 
               <div className="mt-5">
                 <div className="flex flex-wrap items-center gap-2">
                   <span className="rounded-full bg-sky-50 px-2.5 py-1 text-[11px] font-semibold uppercase tracking-[0.14em] text-sky-700">
-                    {product.category}
+                    {product.categoryLabel}
                   </span>
-                  <span className="rounded-full bg-slate-100 px-2.5 py-1 text-[11px] font-semibold uppercase tracking-[0.14em] text-slate-600">
-                    {product.deliveryType}
-                  </span>
+                  {product.badge && (
+                    <span className="rounded-full bg-slate-100 px-2.5 py-1 text-[11px] font-semibold uppercase tracking-[0.14em] text-slate-600">
+                      {product.badge}
+                    </span>
+                  )}
                 </div>
 
                 <h3 className="mt-4 text-[20px] font-bold leading-tight text-slate-950">
                   {product.name}
                 </h3>
-                <p className="mt-2 text-[15px] leading-7 text-slate-600">{product.description}</p>
+                {product.description && (
+                  <p className="mt-2 text-[15px] leading-7 text-slate-600">{product.description}</p>
+                )}
 
                 <div className="mt-5 flex items-end justify-between gap-3">
                   <div>
@@ -81,12 +100,14 @@ export default function ProductGrid({ products, visibleCategories }: ProductGrid
                       ₹{product.price.toLocaleString('en-US')}
                     </p>
                   </div>
-                  <div className="text-right">
-                    <p className="text-[12px] font-semibold uppercase tracking-[0.16em] text-slate-500">
-                      Color
-                    </p>
-                    <p className="mt-1 text-sm font-semibold text-slate-700">{product.color}</p>
-                  </div>
+                  {colorSummary(product) && (
+                    <div className="text-right">
+                      <p className="text-[12px] font-semibold uppercase tracking-[0.16em] text-slate-500">
+                        Color
+                      </p>
+                      <p className="mt-1 text-sm font-semibold text-slate-700">{colorSummary(product)}</p>
+                    </div>
+                  )}
                 </div>
               </div>
             </Link>

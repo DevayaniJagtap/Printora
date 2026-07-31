@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import Image from 'next/image';
 import { ArrowLeft } from 'lucide-react';
 import ResetPasswordForm from '../../components/auth/ResetPasswordForm';
 
@@ -14,11 +15,8 @@ export default function ResetPasswordPage() {
       <div className="w-full max-w-[440px]">
 
         {/* Logo */}
-        <Link href="/" className="mb-8 flex items-center gap-2.5">
-          <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#2563EB] text-[13px] font-bold text-white shadow-sm">
-            PR
-          </div>
-          <span className="text-[20px] font-bold tracking-tight text-[#0F172A]">Printora</span>
+        <Link href="/" className="mb-8 flex items-center">
+          <Image src="/logo/printora-logo.png" alt="Printora" width={608} height={192} className="h-8 w-auto object-contain" />
         </Link>
 
         <div className="rounded-[24px] bg-white p-8 shadow-[0_10px_40px_rgba(15,23,42,0.08)] sm:p-10">

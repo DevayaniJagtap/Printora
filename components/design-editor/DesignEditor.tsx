@@ -1,6 +1,7 @@
 'use client';
 
 import { useRef, useState, type DragEvent } from 'react';
+import NextImage from 'next/image';
 import { Check, Loader2, Minus, Plus, X } from 'lucide-react';
 import { useDesignEditor } from '@/hooks/useDesignEditor';
 import { composeDesign } from '@/lib/composeDesign';
@@ -102,7 +103,7 @@ export default function DesignEditor({ productName, productImageUrl, selectionSu
       {/* Top bar */}
       <header className="flex flex-none items-center justify-between border-b border-slate-800 bg-slate-900 px-5 py-3">
         <div className="flex items-center gap-3">
-          <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#2563EB] text-[12px] font-bold text-white">PR</div>
+          <NextImage src="/logo/printora-icon-white.png" alt="" width={512} height={512} className="h-8 w-8 object-contain" />
           <div>
             <p className="text-[14px] font-bold leading-tight text-white">Printora Design Studio</p>
             <p className="text-[12px] leading-tight text-slate-400">{productName}</p>

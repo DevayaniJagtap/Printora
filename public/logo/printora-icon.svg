@@ -1,9 +1,10 @@
 <svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Printora">
-  <rect x="9" y="8" width="8" height="28" rx="4" fill="#2563EB"/>
-  <path d="M17 8A10 10 0 0 1 17 28" stroke="#2563EB" stroke-width="8" stroke-linecap="round"/>
+  <path fill="#2563EB" d="M17 8L13 8A4 4 0 0 0 9 12L9 32A4 4 0 0 0 17 32Z"/>
+  <path fill="#2563EB" d="M17 8A10 10 0 0 1 17 28L17 22A4 4 0 0 0 17 14Z"/>
+  <rect x="14.5" y="8" width="5" height="20.5" fill="#2563EB"/>
   <g fill="#00AEEF">
-    <rect x="20" y="27.3" width="3.2" height="3.2" rx="0.8"/>
-    <rect x="24.6" y="27.3" width="3.2" height="3.2" rx="0.8"/>
-    <rect x="20" y="31.9" width="3.2" height="3.2" rx="0.8"/>
+    <rect x="19" y="31" width="2.4" height="2.4" rx="0.6"/>
+    <rect x="22.8" y="31" width="2.4" height="2.4" rx="0.6"/>
+    <rect x="19" y="34.8" width="2.4" height="2.4" rx="0.6"/>
   </g>
 </svg>

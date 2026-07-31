@@ -1,4 +1,6 @@
 import Link from 'next/link';
+import Image from 'next/image';
+import { shimmerBlurDataURL } from '@/lib/imagePlaceholder';
 
 export type CarouselProduct = {
   id: string;
@@ -8,7 +10,11 @@ export type CarouselProduct = {
   priceLines: [string, string]; // e.g. ["BUY 100 @ Rs.200", "BUY 1 @ Rs.570"]
 };
 
-export default function ProductCard({ product }: { product: CarouselProduct }) {
+const IMAGE_SIZES =
+  '(max-width: 639px) 50vw, (max-width: 767px) 33vw, (max-width: 1023px) 25vw, (max-width: 1279px) 20vw, 17vw';
+
+/** `eager` marks cards visible without scrolling (first couple of a carousel) for high-priority, non-lazy loading. */
+export default function ProductCard({ product, eager = false }: { product: CarouselProduct; eager?: boolean }) {
   return (
     <Link
       href={product.href}
@@ -20,12 +26,17 @@ export default function ProductCard({ product }: { product: CarouselProduct }) {
       </span>
 
       {/* Image */}
-      <div className="flex aspect-square w-full items-center justify-center overflow-hidden bg-[#F8FAFC]">
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img
+      <div className="relative aspect-square w-full overflow-hidden bg-[#F8FAFC]">
+        <Image
           src={product.imageUrl}
           alt={product.name}
-          className="h-full w-full object-cover transition duration-300 group-hover:scale-105"
+          fill
+          sizes={IMAGE_SIZES}
+          loading={eager ? 'eager' : 'lazy'}
+          fetchPriority={eager ? 'high' : 'auto'}
+          placeholder="blur"
+          blurDataURL={shimmerBlurDataURL()}
+          className="object-cover transition duration-300 group-hover:scale-105"
         />
       </div>
 

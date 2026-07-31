@@ -12,6 +12,14 @@ const nextConfig: NextConfig = {
         hostname: 'cms.cloudinary.vpsvc.com',
       },
     ],
+    // Serve AVIF where supported (smaller than WebP), falling back to WebP,
+    // then the original format — cuts the bytes the homepage's product
+    // images ship without any visible quality loss.
+    formats: ['image/avif', 'image/webp'],
+    // Product/catalog imagery rarely changes; caching optimized variants
+    // for a week (vs. the 4-hour default) means repeat homepage visits
+    // reuse the already-optimized file instead of re-deriving it.
+    minimumCacheTTL: 604800,
   },
   experimental: {
     serverActions: {

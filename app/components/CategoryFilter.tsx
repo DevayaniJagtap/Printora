@@ -1,10 +1,9 @@
 import type { ReactNode } from 'react';
-import type { ProductCategory } from '../(customer)/dashboard/productsData';
 
 type CategoryFilterProps = {
-  options: ProductCategory[];
-  selected: ProductCategory[];
-  onToggle: (value: ProductCategory) => void;
+  options: string[];
+  selected: string[];
+  onToggle: (value: string) => void;
 };
 
 export default function CategoryFilter({ options, selected, onToggle }: CategoryFilterProps) {

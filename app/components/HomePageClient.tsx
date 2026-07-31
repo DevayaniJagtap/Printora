@@ -2,26 +2,22 @@
 
 import { useMemo, useState } from 'react';
 import Link from 'next/link';
-import { ArrowRight, ChevronRight, Sparkles, Star, SwatchBook } from 'lucide-react';
-import type { FlatCatalogProduct } from '@/actions/catalog';
+import Image from 'next/image';
+import { ArrowRight, ChevronRight, Search, SlidersHorizontal, Sparkles, Star, SwatchBook } from 'lucide-react';
+import type { FlatCatalogProduct, BrowseCatalogProduct } from '@/actions/catalog';
 import type { CarouselProduct } from './ProductCard';
-import ActiveFilters from './ActiveFilters';
+import { HEADER_CATEGORY_NAMES } from '@/lib/headerCategoryGroups';
+import { shimmerBlurDataURL } from '@/lib/imagePlaceholder';
+import ActiveFilters, { type ActiveFilterChip } from './ActiveFilters';
 import ExploreByCategorySection from './ExploreByCategorySection';
-import FiltersSidebar from './FiltersSidebar';
+import FiltersModal, { emptyFilterState, type FilterState } from './FiltersModal';
 import PopularProductsCarousel from './PopularProductsCarousel';
 import ProductGrid from './ProductGrid';
 import TrendingProductsCarousel from './TrendingProductsCarousel';
-import {
-  categoryOptions,
-  colorOptions,
-  deliveryOptions,
-  priceRangeOptions,
-  productsData,
-  type DeliveryType,
-  type PriceRange,
-  type ProductCategory,
-  type ProductColor,
-} from '../(customer)/dashboard/productsData';
+
+type PriceRange = 'Under ₹500' | '₹500–₹1000' | 'Above ₹1000';
+const priceRangeOptions: PriceRange[] = ['Under ₹500', '₹500–₹1000', 'Above ₹1000'];
+const ratingOptions = ['4★ & up', '3★ & up', '2★ & up'];
 
 const promoPanels = [
   {
@@ -72,7 +68,7 @@ const featurePoints = [
   },
 ];
 
-const matchesPriceRange = (price: number, selectedRanges: PriceRange[]) => {
+const matchesPriceRange = (price: number, selectedRanges: string[]) => {
   if (selectedRanges.length === 0) {
     return true;
   }
@@ -90,97 +86,140 @@ const matchesPriceRange = (price: number, selectedRanges: PriceRange[]) => {
   });
 };
 
-const toggleValue = <T,>(items: T[], value: T) =>
-  items.includes(value) ? items.filter((item) => item !== value) : [...items, value];
+const matchesRating = (rating: number, selectedBuckets: string[]) => {
+  if (selectedBuckets.length === 0) return true;
+  return selectedBuckets.some((bucket) => rating >= parseInt(bucket, 10));
+};
+
+const matchesAttribute = (value: string | string[] | undefined, selected: string[]) => {
+  if (selected.length === 0) return true;
+  if (!value) return false;
+  const values = Array.isArray(value) ? value : [value];
+  return values.some((item) => selected.includes(item));
+};
+
+/** Unique, sorted values for a given attribute key across the catalog — filter options come from real data, never a fixed list. */
+const collectAttributeOptions = (products: BrowseCatalogProduct[], key: string): string[] => {
+  const values = new Set<string>();
+  for (const product of products) {
+    const raw = product.attributes[key];
+    if (!raw) continue;
+    for (const value of Array.isArray(raw) ? raw : [raw]) values.add(value);
+  }
+  return Array.from(values).sort((a, b) => a.localeCompare(b));
+};
 
 export default function HomePageClient({
   exploreProducts,
   popularProducts,
   trendingProducts,
+  browseProducts,
 }: {
   exploreProducts: FlatCatalogProduct[];
   popularProducts: CarouselProduct[];
   trendingProducts: CarouselProduct[];
+  browseProducts: BrowseCatalogProduct[];
 }) {
   const [searchTerm, setSearchTerm] = useState('');
-  const [selectedCategories, setSelectedCategories] = useState<ProductCategory[]>([]);
-  const [selectedPriceRanges, setSelectedPriceRanges] = useState<PriceRange[]>([]);
-  const [selectedColors, setSelectedColors] = useState<ProductColor[]>([]);
-  const [selectedDeliveryTypes, setSelectedDeliveryTypes] = useState<DeliveryType[]>([]);
+  const [isFiltersOpen, setIsFiltersOpen] = useState(false);
+  const [appliedFilters, setAppliedFilters] = useState<FilterState>(emptyFilterState);
+
+  // Filter chips only ever show header categories that actually have at
+  // least one real product behind them, in the same order as the header nav.
+  const categoryOptions = useMemo(
+    () => HEADER_CATEGORY_NAMES.filter((name) => browseProducts.some((p) => p.headerCategory === name)),
+    [browseProducts],
+  );
+
+  // Color chips are derived from each product's real swatches (only ~40% of
+  // products have any) — no fixed/fake color list.
+  const colorOptions = useMemo(() => {
+    const byName = new Map<string, string>();
+    for (const product of browseProducts) {
+      for (const color of product.colors ?? []) {
+        if (!byName.has(color.name)) byName.set(color.name, color.value);
+      }
+    }
+    return Array.from(byName.entries())
+      .map(([name, value]) => ({ name, value }))
+      .sort((a, b) => a.name.localeCompare(b.name));
+  }, [browseProducts]);
+
+  // Size/Material/Brand option lists are pulled straight from each product's
+  // real `attributes` — categories that don't use a given attribute simply
+  // contribute nothing, so the list only ever shows values that exist.
+  const sizeOptions = useMemo(() => collectAttributeOptions(browseProducts, 'size'), [browseProducts]);
+  const materialOptions = useMemo(() => collectAttributeOptions(browseProducts, 'material'), [browseProducts]);
+  const brandOptions = useMemo(() => collectAttributeOptions(browseProducts, 'brand'), [browseProducts]);
 
   const filteredProducts = useMemo(() => {
     const normalizedSearch = searchTerm.trim().toLowerCase();
 
-    return productsData.filter((product) => {
+    return browseProducts.filter((product) => {
       const matchesSearch =
         normalizedSearch.length === 0 || product.name.toLowerCase().includes(normalizedSearch);
       const matchesCategory =
-        selectedCategories.length === 0 || selectedCategories.includes(product.category);
-      const matchesColor = selectedColors.length === 0 || selectedColors.includes(product.color);
-      const matchesDelivery =
-        selectedDeliveryTypes.length === 0 || selectedDeliveryTypes.includes(product.deliveryType);
-      const matchesPrice = matchesPriceRange(product.price, selectedPriceRanges);
+        appliedFilters.categories.length === 0 || appliedFilters.categories.includes(product.headerCategory);
+      const matchesColor =
+        appliedFilters.colors.length === 0 ||
+        (product.colors ?? []).some((color) => appliedFilters.colors.includes(color.name));
+      const matchesPrice = matchesPriceRange(product.price, appliedFilters.priceRanges);
+      const matchesRatingFilter = matchesRating(product.rating, appliedFilters.ratings);
+      const matchesSize = matchesAttribute(product.attributes.size, appliedFilters.sizes);
+      const matchesMaterial = matchesAttribute(product.attributes.material, appliedFilters.materials);
+      const matchesBrand = matchesAttribute(product.attributes.brand, appliedFilters.brands);
 
       return (
         matchesSearch &&
         matchesCategory &&
         matchesColor &&
-        matchesDelivery &&
-        matchesPrice
+        matchesPrice &&
+        matchesRatingFilter &&
+        matchesSize &&
+        matchesMaterial &&
+        matchesBrand
       );
     });
-  }, [searchTerm, selectedCategories, selectedColors, selectedDeliveryTypes, selectedPriceRanges]);
+  }, [browseProducts, searchTerm, appliedFilters]);
 
   const visibleCategories = useMemo(
-    () =>
-      Array.from(new Set(filteredProducts.map((product) => product.category))).sort() as ProductCategory[],
-    [filteredProducts]
+    () => categoryOptions.filter((name) => filteredProducts.some((product) => product.headerCategory === name)),
+    [categoryOptions, filteredProducts],
   );
 
-  const activeFilterLabels = useMemo(() => {
-    const searchBadge = searchTerm.trim() ? [`Search: ${searchTerm.trim()}`] : [];
+  const activeFilterCount = useMemo(
+    () => Object.values(appliedFilters).reduce((total, values) => total + values.length, 0),
+    [appliedFilters],
+  );
 
-    return [
-      ...searchBadge,
-      ...selectedCategories,
-      ...selectedPriceRanges,
-      ...selectedColors,
-      ...selectedDeliveryTypes,
-    ];
-  }, [searchTerm, selectedCategories, selectedPriceRanges, selectedColors, selectedDeliveryTypes]);
+  const activeChips = useMemo(() => {
+    const chips: ActiveFilterChip[] = [];
+    if (searchTerm.trim()) chips.push({ key: 'search', label: `Search: ${searchTerm.trim()}` });
+
+    (Object.entries(appliedFilters) as Array<[keyof FilterState, string[]]>).forEach(([dimension, values]) => {
+      values.forEach((value) => chips.push({ key: `${dimension}:${value}`, label: value }));
+    });
+
+    return chips;
+  }, [searchTerm, appliedFilters]);
 
   const clearAllFilters = () => {
     setSearchTerm('');
-    setSelectedCategories([]);
-    setSelectedPriceRanges([]);
-    setSelectedColors([]);
-    setSelectedDeliveryTypes([]);
+    setAppliedFilters(emptyFilterState);
   };
 
-  const removeFilterBadge = (value: string) => {
-    if (value.startsWith('Search: ')) {
+  const removeChip = (key: string) => {
+    if (key === 'search') {
       setSearchTerm('');
       return;
     }
 
-    if (categoryOptions.includes(value as ProductCategory)) {
-      setSelectedCategories((current) => current.filter((item) => item !== value));
-      return;
-    }
-
-    if (priceRangeOptions.includes(value as PriceRange)) {
-      setSelectedPriceRanges((current) => current.filter((item) => item !== value));
-      return;
-    }
-
-    if (colorOptions.includes(value as ProductColor)) {
-      setSelectedColors((current) => current.filter((item) => item !== value));
-      return;
-    }
-
-    if (deliveryOptions.includes(value as DeliveryType)) {
-      setSelectedDeliveryTypes((current) => current.filter((item) => item !== value));
-    }
+    const [dimension, ...rest] = key.split(':');
+    const value = rest.join(':');
+    setAppliedFilters((current) => ({
+      ...current,
+      [dimension]: current[dimension as keyof FilterState].filter((item) => item !== value),
+    }));
   };
 
   // Shared section container class — single source of truth
@@ -318,12 +357,12 @@ export default function HomePageClient({
 
         {/* ── 5. Browse & Filter Products ── */}
         <section className={`${card} ${cardPad}`}>
-          <div className="mb-7 flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
+          <div className="mb-6 flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
             <div>
               <p className={eyebrow}>Printora catalog</p>
               <h2 className={sectionHeading}>Browse &amp; filter products</h2>
               <p className="mt-2 max-w-xl text-[14px] leading-6 text-[#475569]">
-                Search by name, combine filters, and narrow the catalog without leaving the page.
+                Search by name, open Filters to narrow the catalog, and browse without leaving the page.
               </p>
             </div>
             <div className="flex-none rounded-lg border border-[#D9E2EC] bg-[#F8FAFC] px-4 py-2.5 text-[13px] font-medium text-[#475569]">
@@ -331,34 +370,52 @@ export default function HomePageClient({
             </div>
           </div>
 
-          <div className="grid gap-6 lg:grid-cols-[280px_minmax(0,1fr)]">
-            <FiltersSidebar
-              searchTerm={searchTerm}
-              onSearchChange={setSearchTerm}
-              categoryOptions={categoryOptions}
-              priceRangeOptions={priceRangeOptions}
-              colorOptions={colorOptions}
-              deliveryOptions={deliveryOptions}
-              selectedCategories={selectedCategories}
-              selectedPriceRanges={selectedPriceRanges}
-              selectedColors={selectedColors}
-              selectedDeliveryTypes={selectedDeliveryTypes}
-              onToggleCategory={(value) => setSelectedCategories((current) => toggleValue(current, value))}
-              onTogglePriceRange={(value) => setSelectedPriceRanges((current) => toggleValue(current, value))}
-              onToggleColor={(value) => setSelectedColors((current) => toggleValue(current, value))}
-              onToggleDelivery={(value) => setSelectedDeliveryTypes((current) => toggleValue(current, value))}
-              onClearAll={clearAllFilters}
-            />
-            <div className="space-y-6">
-              <ActiveFilters
-                filters={activeFilterLabels}
-                onRemove={removeFilterBadge}
-                onClear={clearAllFilters}
+          <div className="sticky top-4 z-10 mb-8 flex flex-col gap-3 rounded-2xl border border-[#D9E2EC] bg-white/95 p-3 shadow-[0_8px_24px_rgba(15,23,42,0.06)] backdrop-blur sm:flex-row sm:items-center">
+            <div className="relative flex-1">
+              <Search className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
+              <input
+                type="search"
+                value={searchTerm}
+                onChange={(event) => setSearchTerm(event.target.value)}
+                placeholder="Search by product name"
+                className="h-11 w-full rounded-xl border border-slate-200 bg-slate-50 pl-11 pr-4 text-[14px] text-slate-700 outline-none transition focus:border-sky-400 focus:bg-white"
+                suppressHydrationWarning
               />
-              <ProductGrid products={filteredProducts} visibleCategories={visibleCategories} />
             </div>
+            <button
+              type="button"
+              onClick={() => setIsFiltersOpen(true)}
+              className="inline-flex h-11 flex-none items-center justify-center gap-2 rounded-xl border border-[#D9E2EC] bg-[#F8FAFC] px-5 text-[14px] font-semibold text-[#0F172A] transition hover:border-[#2563EB] hover:text-[#2563EB]"
+            >
+              <SlidersHorizontal className="h-4 w-4" />
+              Filters
+              {activeFilterCount > 0 && (
+                <span className="flex h-5 min-w-5 items-center justify-center rounded-full bg-[#2563EB] px-1.5 text-[11px] font-bold text-white">
+                  {activeFilterCount}
+                </span>
+              )}
+            </button>
+          </div>
+
+          <div className="space-y-6">
+            <ActiveFilters chips={activeChips} onRemove={removeChip} onClear={clearAllFilters} />
+            <ProductGrid products={filteredProducts} visibleCategories={visibleCategories} />
           </div>
         </section>
+
+        <FiltersModal
+          isOpen={isFiltersOpen}
+          onClose={() => setIsFiltersOpen(false)}
+          onApply={setAppliedFilters}
+          appliedFilters={appliedFilters}
+          categoryOptions={categoryOptions}
+          priceRangeOptions={priceRangeOptions}
+          ratingOptions={ratingOptions}
+          colorOptions={colorOptions}
+          sizeOptions={sizeOptions}
+          materialOptions={materialOptions}
+          brandOptions={brandOptions}
+        />
 
         {/* ── 6. Featured Collections ── */}
         <section className={`${card} ${cardPad}`}>
@@ -372,12 +429,16 @@ export default function HomePageClient({
                 key={panel.title}
                 className="group overflow-hidden rounded-2xl border border-[#E2E8F0] bg-white transition hover:border-[#2563EB]/30 hover:shadow-md"
               >
-                <div className="aspect-[16/9] w-full overflow-hidden bg-[#F8FAFC]">
-                  <div
-                    className="h-full w-full bg-cover bg-center transition duration-500 group-hover:scale-105"
-                    style={{ backgroundImage: `url('${panel.imageUrl}')` }}
-                    role="img"
-                    aria-label={panel.title}
+                <div className="relative aspect-[16/9] w-full overflow-hidden bg-[#F8FAFC]">
+                  <Image
+                    src={panel.imageUrl}
+                    alt={panel.title}
+                    fill
+                    sizes="(max-width: 1023px) 100vw, 50vw"
+                    loading="lazy"
+                    placeholder="blur"
+                    blurDataURL={shimmerBlurDataURL()}
+                    className="object-cover transition duration-500 group-hover:scale-105"
                   />
                 </div>
                 <div className="p-6">
@@ -426,13 +487,18 @@ export default function HomePageClient({
             {/* Newsletter */}
             <div className="overflow-hidden rounded-2xl border border-[#E2E8F0]">
               <div className="grid h-full md:grid-cols-[1fr_1.1fr]">
-                <div
-                  className="min-h-[220px] bg-cover bg-center md:min-h-0"
-                  style={{
-                    backgroundImage:
-                      "url('https://cms.cloudinary.vpsvc.com/image/upload/f_auto,q_auto,w_960/v1738935047/India%20LOB/Email%20Signup/Email_Signup_Banner_Visiting_card.png')",
-                  }}
-                />
+                <div className="relative min-h-[220px] md:min-h-0">
+                  <Image
+                    src="https://cms.cloudinary.vpsvc.com/image/upload/f_auto,q_auto,w_960/v1738935047/India%20LOB/Email%20Signup/Email_Signup_Banner_Visiting_card.png"
+                    alt="Printora newsletter signup"
+                    fill
+                    sizes="(max-width: 767px) 100vw, 45vw"
+                    loading="lazy"
+                    placeholder="blur"
+                    blurDataURL={shimmerBlurDataURL()}
+                    className="object-cover"
+                  />
+                </div>
                 <div className="flex flex-col justify-center p-7">
                   <p className={eyebrow}>Stay in the loop</p>
                   <h3 className="mt-2 text-[22px] font-semibold leading-snug text-[#0F172A]">

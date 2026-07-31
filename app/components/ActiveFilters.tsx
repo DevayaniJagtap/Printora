@@ -1,33 +1,38 @@
+export type ActiveFilterChip = {
+  key: string;
+  label: string;
+};
+
 type ActiveFiltersProps = {
-  filters: string[];
-  onRemove: (value: string) => void;
+  chips: ActiveFilterChip[];
+  onRemove: (key: string) => void;
   onClear: () => void;
 };
 
-export default function ActiveFilters({ filters, onRemove, onClear }: ActiveFiltersProps) {
-  if (filters.length === 0) {
+export default function ActiveFilters({ chips, onRemove, onClear }: ActiveFiltersProps) {
+  if (chips.length === 0) {
     return null;
   }
 
   return (
-    <div className="flex flex-wrap items-center gap-3">
-      {filters.map((filter) => (
+    <div className="flex flex-wrap items-center gap-2.5">
+      {chips.map((chip) => (
         <button
-          key={filter}
+          key={chip.key}
           type="button"
-          onClick={() => onRemove(filter)}
-          className="rounded-full border border-sky-200 bg-sky-50 px-4 py-2 text-sm font-semibold text-sky-800 transition hover:border-sky-300 hover:bg-sky-100"
+          onClick={() => onRemove(chip.key)}
+          className="rounded-full border border-sky-200 bg-sky-50 px-3.5 py-1.5 text-[13px] font-semibold text-sky-800 transition hover:border-sky-300 hover:bg-sky-100"
         >
-          {filter} ×
+          {chip.label} ×
         </button>
       ))}
 
       <button
         type="button"
         onClick={onClear}
-        className="rounded-full border border-slate-200 bg-white px-4 py-2 text-sm font-semibold text-slate-600 transition hover:border-slate-300 hover:text-slate-900"
+        className="rounded-full border border-slate-200 bg-white px-3.5 py-1.5 text-[13px] font-semibold text-slate-600 transition hover:border-slate-300 hover:text-slate-900"
       >
-        Clear All Filters
+        Clear All
       </button>
     </div>
   );

@@ -1,5 +1,6 @@
 import React from "react";
 import Link from "next/link";
+import Image from "next/image";
 import {
   Search,
   HelpCircle,
@@ -29,14 +30,24 @@ export default function CustomerLayout({
 
         {/* Single row: Logo | Search (expands) | Favourites | Profile | Cart */}
         <div className="flex w-full items-center gap-4 px-4 py-3 md:gap-5 md:px-6 lg:px-8">
-          {/* Logo */}
-          <Link href="/" className="flex flex-none items-center gap-2.5">
-            <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#2563EB] text-[13px] font-bold text-white shadow-sm">
-              PR
-            </div>
-            <span className="text-[22px] font-bold tracking-tight text-[#0F172A]">
-              Printora
-            </span>
+          {/* Logo — full lockup on desktop, icon only on mobile */}
+          <Link href="/" className="flex flex-none items-center">
+            <Image
+              src="/logo/printora-logo.png"
+              alt="Printora"
+              width={608}
+              height={192}
+              priority
+              className="hidden h-12 w-auto object-contain md:block"
+            />
+            <Image
+              src="/logo/printora-icon.png"
+              alt="Printora"
+              width={512}
+              height={512}
+              priority
+              className="h-9 w-9 object-contain md:hidden"
+            />
           </Link>
 
           {/* Search — expands to fill most of the row */}
@@ -92,11 +103,14 @@ export default function CustomerLayout({
 
             {/* Column 1: Brand + support message */}
             <div className="flex flex-col gap-5">
-              <div className="flex items-center gap-2.5">
-                <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-white text-[14px] font-bold text-[#2F3D59]">
-                  PR
-                </div>
-                <span className="text-[22px] font-bold text-white">Printora</span>
+              <div className="flex items-center">
+                <Image
+                  src="/logo/printora-logo-white.png"
+                  alt="Printora"
+                  width={608}
+                  height={192}
+                  className="h-9 w-auto object-contain"
+                />
               </div>
               <p className="text-[16px] font-bold leading-7 text-white underline decoration-2 underline-offset-4">
                 Easy Returns: Free Replacement or Full Refund

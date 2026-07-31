@@ -12,7 +12,8 @@
 import { dbConnect } from '@/lib/mongodb';
 import { Category } from '@/models/Category';
 import { shuffleArray } from '@/lib/shuffle';
-import type { CategoryPageData, CategoryProduct } from '@/types/category-page';
+import { CATEGORY_SLUG_TO_HEADER_GROUP } from '@/lib/headerCategoryGroups';
+import type { CategoryPageData, CategoryProduct, ProductAttributes, ProductColor } from '@/types/category-page';
 import type { CarouselProduct } from '@/app/components/ProductCard';
 
 function toPlain<T>(doc: unknown): T {
@@ -82,7 +83,7 @@ export async function getAllProducts(): Promise<FlatCatalogProduct[]> {
       if (product.active !== true) continue;
       const slug = product.slug ?? product.id;
       products.push({
-        id: product.id,
+        id: slug,
         slug,
         name: product.name,
         imageUrl: product.imageUrl,
@@ -93,6 +94,75 @@ export async function getAllProducts(): Promise<FlatCatalogProduct[]> {
       });
     }
   }
+  return products;
+}
+
+export interface BrowseCatalogProduct {
+  id: string;
+  slug: string;
+  name: string;
+  description?: string;
+  imageUrl: string;
+  price: number;
+  currency: string;
+  badge?: string | null;
+  /** The product's real, immediate category label (e.g. "Custom Caps") — shown as a badge, not used for the top-level filter chips. */
+  categoryLabel: string;
+  /** Which header-nav category this product's chip/filter belongs to (e.g. "Clothing, Caps & Bags"). */
+  headerCategory: string;
+  colors?: ProductColor[];
+  rating: number;
+  /** Raw per-product attributes (size, material, brand, ...) — filter option lists are derived from these, not hardcoded. */
+  attributes: ProductAttributes;
+  route: string;
+}
+
+/**
+ * Every active product whose category is reachable from the header mega-nav,
+ * flattened for the homepage's "Browse & Filter Products" section. Products
+ * in categories not linked from any header menu (a handful of legacy/orphaned
+ * categories) are excluded entirely, so every card and every filter chip
+ * here corresponds to a real header category.
+ */
+export async function getBrowseCatalogProducts(): Promise<BrowseCatalogProduct[]> {
+  await dbConnect();
+  const docs = await Category.find({}).lean();
+  const categories = toPlain<CategoryPageData[]>(docs);
+
+  const seenSlugs = new Set<string>();
+  const products: BrowseCatalogProduct[] = [];
+
+  for (const category of categories) {
+    const headerCategory = CATEGORY_SLUG_TO_HEADER_GROUP[category.slug];
+    if (!headerCategory) continue; // not reachable from any header nav item
+
+    const categoryLabel = category.breadcrumb[category.breadcrumb.length - 1]?.label ?? category.slug;
+
+    for (const product of category.products) {
+      if (product.active !== true) continue;
+      const slug = product.slug ?? product.id;
+      if (seenSlugs.has(slug)) continue; // defensive — slugs are already globally unique in practice
+      seenSlugs.add(slug);
+
+      products.push({
+        id: slug,
+        slug,
+        name: product.name,
+        description: product.description,
+        imageUrl: product.imageUrl,
+        price: product.price,
+        currency: product.currency,
+        badge: product.badge,
+        categoryLabel,
+        headerCategory,
+        colors: product.colors,
+        rating: product.rating,
+        attributes: product.attributes ?? {},
+        route: `/customize/${slug}`,
+      });
+    }
+  }
+
   return products;
 }
 
@@ -118,9 +188,10 @@ export async function getExploreCategoryTiles(count: number): Promise<FlatCatalo
   return chosen.map(({ category, activeProducts }) => {
     const categoryLabel = category.breadcrumb[category.breadcrumb.length - 1]?.label ?? category.slug;
     const product = activeProducts[Math.floor(Math.random() * activeProducts.length)];
+    const slug = product.slug ?? product.id;
     return {
-      id: product.id,
-      slug: product.slug ?? product.id,
+      id: slug,
+      slug,
       name: categoryLabel,
       imageUrl: product.imageUrl,
       price: product.price,

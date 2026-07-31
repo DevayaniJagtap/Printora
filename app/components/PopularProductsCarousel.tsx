@@ -54,13 +54,13 @@ export default function PopularProductsCarousel({ products }: { products: Carous
         className="flex gap-3 overflow-x-auto pb-3 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
         style={{ scrollSnapType: 'x mandatory' }}
       >
-        {products.map((product) => (
+        {products.map((product, index) => (
           <div
             key={product.id}
             style={{ scrollSnapAlign: 'start' }}
             className="w-[calc(50%-6px)] flex-none sm:w-[calc(33.333%-8px)] md:w-[calc(25%-9px)] lg:w-[calc(20%-10px)] xl:w-[calc(16.666%-10px)]"
           >
-            <ProductCard product={product} />
+            <ProductCard product={product} eager={index < 2} />
           </div>
         ))}
       </div>

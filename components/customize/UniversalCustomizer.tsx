@@ -210,6 +210,7 @@ export default function UniversalCustomizer({ product, categorySlug, categoryLab
     if (asString(c.placement)) setPlacement(c.placement as string);
     setQuantity(editingItem.quantity);
     setDeliverySpeed(/express/i.test(editingItem.deliveryOption) ? 'express' : 'standard');
+    
 
     const colorId = product.colors?.find((col) => col.name === c.color)?.id;
     if (colorId) setSelectedColor(colorId);
@@ -218,7 +219,7 @@ export default function UniversalCustomizer({ product, categorySlug, categoryLab
     const sleeveColorId = options.sleeveColors?.find((col) => col.name === c.sleeveColor)?.id;
     if (sleeveColorId) setSleeveColor(sleeveColorId);
     const collarColorId = options.collarColors?.find((col) => col.name === c.collarColor)?.id;
-    if (collarColorId) setCollarColor(collarColorId);
+    if (collarColorId) setCollarColor(collarColorId)
 
     if (asString(c.name)) setPrimaryText(c.name as string);
     if (asString(c.companyTagline)) setSecondaryText(c.companyTagline as string);

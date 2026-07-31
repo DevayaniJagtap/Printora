@@ -6,6 +6,11 @@ export const metadata: Metadata = {
   title: "Printora | Custom Print Hub",
   description:
     "Premium custom printing for stationery, apparel, signage and gifting. Fast delivery, low minimums.",
+  icons: {
+    icon: "/logo/printora-icon.png",
+    shortcut: "/logo/printora-icon.png",
+    apple: "/logo/printora-icon.png",
+  },
 };
 
 /**

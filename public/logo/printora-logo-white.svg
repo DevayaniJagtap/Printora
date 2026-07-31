@@ -1,0 +1,20 @@
+<svg width="152" height="48" viewBox="0 0 152 48" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Printora">
+  <g transform="translate(4,8) scale(0.68)">
+    <path fill="#FFFFFF" d="M17 8L13 8A4 4 0 0 0 9 12L9 32A4 4 0 0 0 17 32Z"/>
+    <path fill="#FFFFFF" d="M17 8A10 10 0 0 1 17 28L17 22A4 4 0 0 0 17 14Z"/>
+    <rect x="14.5" y="8" width="5" height="20.5" fill="#FFFFFF"/>
+    <g fill="#38BDF8">
+      <rect x="19" y="31" width="2.4" height="2.4" rx="0.6"/>
+      <rect x="22.8" y="31" width="2.4" height="2.4" rx="0.6"/>
+      <rect x="19" y="34.8" width="2.4" height="2.4" rx="0.6"/>
+    </g>
+  </g>
+  <text x="34" y="34" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-weight="800" font-size="26" letter-spacing="-0.4" fill="#FFFFFF">Print</text>
+  <g transform="translate(97.5,18)" stroke-width="3.4" stroke-linecap="round" fill="none">
+    <path d="M8.70 0.03A8 8 0 0 1 15.97 7.30" stroke="#00AEEF"/>
+    <path d="M15.97 8.70A8 8 0 0 1 8.70 15.97" stroke="#EC008C"/>
+    <path d="M7.30 15.97A8 8 0 0 1 0.03 8.70" stroke="#FFD400"/>
+    <path d="M0.03 7.30A8 8 0 0 1 7.30 0.03" stroke="#FFFFFF"/>
+  </g>
+  <text x="115.7" y="34" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-weight="800" font-size="26" letter-spacing="-0.4" fill="#FFFFFF">ra</text>
+</svg>
