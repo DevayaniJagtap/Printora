@@ -6,10 +6,13 @@ import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
 import { AlertCircle, Check, Eye, EyeOff, Loader2 } from 'lucide-react';
+import SocialLogin from './SocialLogin';
 import FloatingField from './FloatingField';
 import MobileNumberField from '@/components/shared/MobileNumberField';
 import { mobileNumberSchema } from '@/lib/validators';
 import { useAuth } from '@/hooks/useAuth';
+
+type SocialProvider = 'google' | 'microsoft' | 'apple';
 
 const schema = z
   .object({
@@ -27,7 +30,7 @@ const schema = z
 
 type FormData = z.infer<typeof schema>;
 
-export default function SignUpForm() {
+export default function SignUpForm({ enabledProviders }: { enabledProviders: Record<SocialProvider, boolean> }) {
   const [showPassword, setShowPassword] = useState(false);
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
   const [serverError, setServerError] = useState<string | null>(null);
@@ -73,6 +76,17 @@ export default function SignUpForm() {
 
   return (
     <>
+      <SocialLogin enabledProviders={enabledProviders} />
+
+      {/* Divider */}
+      <div className="my-5 flex items-center gap-4">
+        <div className="h-px flex-1 bg-[#E2E8F0]" />
+        <span className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#94A3B8]">
+          or
+        </span>
+        <div className="h-px flex-1 bg-[#E2E8F0]" />
+      </div>
+
       {serverError && (
         <div
           role="alert"

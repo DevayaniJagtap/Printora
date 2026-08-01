@@ -1,7 +1,8 @@
 'use client';
 
 import React, { useState } from 'react';
-import { Loader2 } from 'lucide-react';
+import { signIn } from 'next-auth/react';
+import { AlertCircle, Loader2 } from 'lucide-react';
 
 type Provider = 'google' | 'microsoft' | 'apple';
 
@@ -41,36 +42,67 @@ const providers: { id: Provider; label: string; Icon: () => React.ReactElement }
   { id: 'apple',     label: 'Continue with Apple',     Icon: AppleIcon     },
 ];
 
-export default function SocialLogin() {
+type SocialLoginProps = {
+  /** Computed server-side from which OAuth env vars are actually set — never guessed client-side. */
+  enabledProviders: Record<Provider, boolean>;
+};
+
+export default function SocialLogin({ enabledProviders }: SocialLoginProps) {
   const [loading, setLoading] = useState<Provider | null>(null);
+  const [notConfigured, setNotConfigured] = useState<Provider | null>(null);
 
   const handleClick = async (provider: Provider) => {
     if (loading) return;
+    setNotConfigured(null);
+
+    if (!enabledProviders[provider]) {
+      setNotConfigured(provider);
+      return;
+    }
+
+    // Same ?redirect= convention and open-redirect guard already used by
+    // SignInForm's own post-login navigation — only internal paths are
+    // followed as the post-OAuth destination.
+    const redirectParam = new URLSearchParams(window.location.search).get('redirect');
+    const callbackUrl = redirectParam && redirectParam.startsWith('/') && !redirectParam.startsWith('//') ? redirectParam : '/';
+
     setLoading(provider);
-    // Replace with real OAuth redirect
-    await new Promise((resolve) => setTimeout(resolve, 900));
-    setLoading(null);
+    try {
+      await signIn(provider, { callbackUrl });
+      // On success the browser navigates away to the provider's consent
+      // screen — this line only runs if signIn() itself throws (e.g. a
+      // network failure before the redirect could happen).
+    } finally {
+      setLoading(null);
+    }
   };
 
   return (
     <div className="space-y-2.5">
       {providers.map(({ id, label, Icon }) => (
-        <button
-          key={id}
-          type="button"
-          onClick={() => handleClick(id)}
-          disabled={loading !== null}
-          className="group flex w-full items-center gap-3 rounded-xl border border-[#E2E8F0] bg-white px-4 py-3 text-[14px] font-medium text-[#0F172A] shadow-sm transition duration-150 hover:border-[#CBD5E1] hover:bg-[#F8FAFC] hover:shadow-md focus:outline-none focus:ring-2 focus:ring-[#2563EB]/20 disabled:cursor-not-allowed disabled:opacity-60"
-        >
-          <span className="flex h-5 w-5 flex-none items-center justify-center">
-            {loading === id ? (
-              <Loader2 className="h-4 w-4 animate-spin text-[#94A3B8]" />
-            ) : (
-              <Icon />
-            )}
-          </span>
-          <span className="flex-1 text-center">{label}</span>
-        </button>
+        <div key={id}>
+          <button
+            type="button"
+            onClick={() => handleClick(id)}
+            disabled={loading !== null}
+            className="group flex w-full items-center gap-3 rounded-xl border border-[#E2E8F0] bg-white px-4 py-3 text-[14px] font-medium text-[#0F172A] shadow-sm transition duration-150 hover:border-[#CBD5E1] hover:bg-[#F8FAFC] hover:shadow-md focus:outline-none focus:ring-2 focus:ring-[#2563EB]/20 disabled:cursor-not-allowed disabled:opacity-60"
+          >
+            <span className="flex h-5 w-5 flex-none items-center justify-center">
+              {loading === id ? (
+                <Loader2 className="h-4 w-4 animate-spin text-[#94A3B8]" />
+              ) : (
+                <Icon />
+              )}
+            </span>
+            <span className="flex-1 text-center">{label}</span>
+          </button>
+          {notConfigured === id && (
+            <p className="mt-1.5 flex items-center gap-1.5 text-[12.5px] text-[#94A3B8]">
+              <AlertCircle className="h-3.5 w-3.5 flex-none" />
+              {label.replace('Continue with ', '')} authentication is not configured yet.
+            </p>
+          )}
+        </div>
       ))}
     </div>
   );

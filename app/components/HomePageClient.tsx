@@ -1,23 +1,20 @@
 'use client';
 
-import { useMemo, useState } from 'react';
+import { useMemo } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
-import { ArrowRight, ChevronRight, Search, SlidersHorizontal, Sparkles, Star, SwatchBook } from 'lucide-react';
+import { ArrowRight, ChevronRight, Sparkles, Star, SwatchBook } from 'lucide-react';
 import type { FlatCatalogProduct, BrowseCatalogProduct } from '@/actions/catalog';
 import type { CarouselProduct } from './ProductCard';
-import { HEADER_CATEGORY_NAMES } from '@/lib/headerCategoryGroups';
 import { shimmerBlurDataURL } from '@/lib/imagePlaceholder';
-import ActiveFilters, { type ActiveFilterChip } from './ActiveFilters';
+import { useBrowseFilters, PRICE_RANGE_OPTIONS, RATING_OPTIONS } from '@/hooks/useBrowseFilters';
+import ActiveFilters from './ActiveFilters';
+import BrowseControls from './BrowseControls';
+import CategoryPreviewGrid from './CategoryPreviewGrid';
 import ExploreByCategorySection from './ExploreByCategorySection';
-import FiltersModal, { emptyFilterState, type FilterState } from './FiltersModal';
+import FiltersModal from './FiltersModal';
 import PopularProductsCarousel from './PopularProductsCarousel';
-import ProductGrid from './ProductGrid';
 import TrendingProductsCarousel from './TrendingProductsCarousel';
-
-type PriceRange = 'Under ₹500' | '₹500–₹1000' | 'Above ₹1000';
-const priceRangeOptions: PriceRange[] = ['Under ₹500', '₹500–₹1000', 'Above ₹1000'];
-const ratingOptions = ['4★ & up', '3★ & up', '2★ & up'];
 
 const promoPanels = [
   {
@@ -36,22 +33,26 @@ const promoPanels = [
   },
 ];
 
-// Maps each "Featured Collections" action chip to its real, existing route —
-// same lookup style as the "Explore by Category" section above, reusing the
-// same bespoke pages where one already exists and falling back to the
-// matching /category/[slug] page otherwise.
-const PROMO_ACTION_HREFS: Record<string, string> = {
-  'Photo Albums': '/category/photo-albums',
-  'Mugs': '/category/drinkware',
-  'Canvas Prints': '/category/canvas-prints',
-  'Custom Polo T-shirts': '/products/custom-polo-tshirt',
-  'Custom T-shirts': '/category/t-shirts',
-  'Caps': '/clothing-bags/custom-caps',
+// Maps each "Featured Collections" action button to the categoryLabel of a
+// real, existing product category — resolved below (via browseProducts,
+// already fetched for the "Shop by category" section) to that category's
+// first active product, so every button opens the exact same
+// /customize/[slug] Universal Customizer page every other product card on
+// this site already uses, instead of a category-listing page.
+const PROMO_ACTION_CATEGORY_LABELS: Record<string, string> = {
+  'Photo Albums': 'Photo Albums',
+  // "Mugs" isn't itself a category (the catalog splits mugs into Photo/
+  // Ceramic/Magic/Travel/Enamel) — Photo Mugs matches this panel's own
+  // "Photo keepsakes, mugs..." copy best.
+  'Mugs': 'Photo Mugs',
+  'Canvas Prints': 'Canvas Prints',
+  'Custom Polo T-shirts': 'Custom Polo T-Shirts',
+  // The generic "Custom T-Shirts" category isn't linked from the header
+  // nav (so it's outside browseProducts) — Full Sleeve T-Shirts is the
+  // closest real, reachable t-shirt category.
+  'Custom T-shirts': 'Full Sleeve T-Shirts',
+  'Caps': 'Custom Caps',
 };
-
-function promoActionHref(action: string): string {
-  return PROMO_ACTION_HREFS[action] ?? '/dashboard';
-}
 
 const featurePoints = [
   {
@@ -68,47 +69,6 @@ const featurePoints = [
   },
 ];
 
-const matchesPriceRange = (price: number, selectedRanges: string[]) => {
-  if (selectedRanges.length === 0) {
-    return true;
-  }
-
-  return selectedRanges.some((range) => {
-    if (range === 'Under ₹500') {
-      return price < 500;
-    }
-
-    if (range === '₹500–₹1000') {
-      return price >= 500 && price <= 1000;
-    }
-
-    return price > 1000;
-  });
-};
-
-const matchesRating = (rating: number, selectedBuckets: string[]) => {
-  if (selectedBuckets.length === 0) return true;
-  return selectedBuckets.some((bucket) => rating >= parseInt(bucket, 10));
-};
-
-const matchesAttribute = (value: string | string[] | undefined, selected: string[]) => {
-  if (selected.length === 0) return true;
-  if (!value) return false;
-  const values = Array.isArray(value) ? value : [value];
-  return values.some((item) => selected.includes(item));
-};
-
-/** Unique, sorted values for a given attribute key across the catalog — filter options come from real data, never a fixed list. */
-const collectAttributeOptions = (products: BrowseCatalogProduct[], key: string): string[] => {
-  const values = new Set<string>();
-  for (const product of products) {
-    const raw = product.attributes[key];
-    if (!raw) continue;
-    for (const value of Array.isArray(raw) ? raw : [raw]) values.add(value);
-  }
-  return Array.from(values).sort((a, b) => a.localeCompare(b));
-};
-
 export default function HomePageClient({
   exploreProducts,
   popularProducts,
@@ -120,107 +80,52 @@ export default function HomePageClient({
   trendingProducts: CarouselProduct[];
   browseProducts: BrowseCatalogProduct[];
 }) {
-  const [searchTerm, setSearchTerm] = useState('');
-  const [isFiltersOpen, setIsFiltersOpen] = useState(false);
-  const [appliedFilters, setAppliedFilters] = useState<FilterState>(emptyFilterState);
+  const {
+    searchTerm,
+    setSearchTerm,
+    isFiltersOpen,
+    setIsFiltersOpen,
+    appliedFilters,
+    setAppliedFilters,
+    categoryOptions,
+    colorOptions,
+    sizeOptions,
+    materialOptions,
+    brandOptions,
+    filteredProducts,
+    visibleCategories,
+    activeFilterCount,
+    activeChips,
+    clearAllFilters,
+    removeChip,
+  } = useBrowseFilters(browseProducts);
 
-  // Filter chips only ever show header categories that actually have at
-  // least one real product behind them, in the same order as the header nav.
-  const categoryOptions = useMemo(
-    () => HEADER_CATEGORY_NAMES.filter((name) => browseProducts.some((p) => p.headerCategory === name)),
-    [browseProducts],
-  );
-
-  // Color chips are derived from each product's real swatches (only ~40% of
-  // products have any) — no fixed/fake color list.
-  const colorOptions = useMemo(() => {
-    const byName = new Map<string, string>();
-    for (const product of browseProducts) {
-      for (const color of product.colors ?? []) {
-        if (!byName.has(color.name)) byName.set(color.name, color.value);
-      }
+  // Homepage never renders the full catalog — each header category only
+  // ever shows its first 4 matching products, via CategoryPreviewGrid below.
+  const productsByCategory = useMemo(() => {
+    const map = new Map<string, BrowseCatalogProduct[]>();
+    for (const product of filteredProducts) {
+      const list = map.get(product.headerCategory);
+      if (list) list.push(product);
+      else map.set(product.headerCategory, [product]);
     }
-    return Array.from(byName.entries())
-      .map(([name, value]) => ({ name, value }))
-      .sort((a, b) => a.name.localeCompare(b.name));
-  }, [browseProducts]);
+    return map;
+  }, [filteredProducts]);
 
-  // Size/Material/Brand option lists are pulled straight from each product's
-  // real `attributes` — categories that don't use a given attribute simply
-  // contribute nothing, so the list only ever shows values that exist.
-  const sizeOptions = useMemo(() => collectAttributeOptions(browseProducts, 'size'), [browseProducts]);
-  const materialOptions = useMemo(() => collectAttributeOptions(browseProducts, 'material'), [browseProducts]);
-  const brandOptions = useMemo(() => collectAttributeOptions(browseProducts, 'brand'), [browseProducts]);
-
-  const filteredProducts = useMemo(() => {
-    const normalizedSearch = searchTerm.trim().toLowerCase();
-
-    return browseProducts.filter((product) => {
-      const matchesSearch =
-        normalizedSearch.length === 0 || product.name.toLowerCase().includes(normalizedSearch);
-      const matchesCategory =
-        appliedFilters.categories.length === 0 || appliedFilters.categories.includes(product.headerCategory);
-      const matchesColor =
-        appliedFilters.colors.length === 0 ||
-        (product.colors ?? []).some((color) => appliedFilters.colors.includes(color.name));
-      const matchesPrice = matchesPriceRange(product.price, appliedFilters.priceRanges);
-      const matchesRatingFilter = matchesRating(product.rating, appliedFilters.ratings);
-      const matchesSize = matchesAttribute(product.attributes.size, appliedFilters.sizes);
-      const matchesMaterial = matchesAttribute(product.attributes.material, appliedFilters.materials);
-      const matchesBrand = matchesAttribute(product.attributes.brand, appliedFilters.brands);
-
-      return (
-        matchesSearch &&
-        matchesCategory &&
-        matchesColor &&
-        matchesPrice &&
-        matchesRatingFilter &&
-        matchesSize &&
-        matchesMaterial &&
-        matchesBrand
+  // "Featured Collections" action buttons always resolve against the full,
+  // unfiltered catalog (independent of the "Shop by category" search/filter
+  // state above) — each button opens its target category's first active
+  // product's Universal Customizer page.
+  const promoActionHrefs = useMemo(() => {
+    const hrefs: Record<string, string> = {};
+    for (const [action, targetLabel] of Object.entries(PROMO_ACTION_CATEGORY_LABELS)) {
+      const match = browseProducts.find(
+        (product) => product.categoryLabel.toLowerCase() === targetLabel.toLowerCase(),
       );
-    });
-  }, [browseProducts, searchTerm, appliedFilters]);
-
-  const visibleCategories = useMemo(
-    () => categoryOptions.filter((name) => filteredProducts.some((product) => product.headerCategory === name)),
-    [categoryOptions, filteredProducts],
-  );
-
-  const activeFilterCount = useMemo(
-    () => Object.values(appliedFilters).reduce((total, values) => total + values.length, 0),
-    [appliedFilters],
-  );
-
-  const activeChips = useMemo(() => {
-    const chips: ActiveFilterChip[] = [];
-    if (searchTerm.trim()) chips.push({ key: 'search', label: `Search: ${searchTerm.trim()}` });
-
-    (Object.entries(appliedFilters) as Array<[keyof FilterState, string[]]>).forEach(([dimension, values]) => {
-      values.forEach((value) => chips.push({ key: `${dimension}:${value}`, label: value }));
-    });
-
-    return chips;
-  }, [searchTerm, appliedFilters]);
-
-  const clearAllFilters = () => {
-    setSearchTerm('');
-    setAppliedFilters(emptyFilterState);
-  };
-
-  const removeChip = (key: string) => {
-    if (key === 'search') {
-      setSearchTerm('');
-      return;
+      hrefs[action] = match ? match.route : '/dashboard';
     }
-
-    const [dimension, ...rest] = key.split(':');
-    const value = rest.join(':');
-    setAppliedFilters((current) => ({
-      ...current,
-      [dimension]: current[dimension as keyof FilterState].filter((item) => item !== value),
-    }));
-  };
+    return hrefs;
+  }, [browseProducts]);
 
   // Shared section container class — single source of truth
   const card = "rounded-[32px] border border-[#D9E2EC] bg-white shadow-[0_2px_8px_rgba(15,23,42,0.04)]";
@@ -355,52 +260,47 @@ export default function HomePageClient({
           <TrendingProductsCarousel products={trendingProducts} />
         </section>
 
-        {/* ── 5. Browse & Filter Products ── */}
+        {/* ── 5. Shop by Category ── */}
         <section className={`${card} ${cardPad}`}>
           <div className="mb-6 flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
             <div>
               <p className={eyebrow}>Printora catalog</p>
-              <h2 className={sectionHeading}>Browse &amp; filter products</h2>
+              <h2 className={sectionHeading}>Shop by category</h2>
               <p className="mt-2 max-w-xl text-[14px] leading-6 text-[#475569]">
-                Search by name, open Filters to narrow the catalog, and browse without leaving the page.
+                A quick look at every category — open Filters to narrow things down, or View more for the full lineup.
               </p>
             </div>
-            <div className="flex-none rounded-lg border border-[#D9E2EC] bg-[#F8FAFC] px-4 py-2.5 text-[13px] font-medium text-[#475569]">
-              {filteredProducts.length} product{filteredProducts.length === 1 ? '' : 's'} shown
-            </div>
           </div>
 
-          <div className="sticky top-4 z-10 mb-8 flex flex-col gap-3 rounded-2xl border border-[#D9E2EC] bg-white/95 p-3 shadow-[0_8px_24px_rgba(15,23,42,0.06)] backdrop-blur sm:flex-row sm:items-center">
-            <div className="relative flex-1">
-              <Search className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
-              <input
-                type="search"
-                value={searchTerm}
-                onChange={(event) => setSearchTerm(event.target.value)}
-                placeholder="Search by product name"
-                className="h-11 w-full rounded-xl border border-slate-200 bg-slate-50 pl-11 pr-4 text-[14px] text-slate-700 outline-none transition focus:border-sky-400 focus:bg-white"
-                suppressHydrationWarning
-              />
-            </div>
-            <button
-              type="button"
-              onClick={() => setIsFiltersOpen(true)}
-              className="inline-flex h-11 flex-none items-center justify-center gap-2 rounded-xl border border-[#D9E2EC] bg-[#F8FAFC] px-5 text-[14px] font-semibold text-[#0F172A] transition hover:border-[#2563EB] hover:text-[#2563EB]"
-            >
-              <SlidersHorizontal className="h-4 w-4" />
-              Filters
-              {activeFilterCount > 0 && (
-                <span className="flex h-5 min-w-5 items-center justify-center rounded-full bg-[#2563EB] px-1.5 text-[11px] font-bold text-white">
-                  {activeFilterCount}
-                </span>
-              )}
-            </button>
+          <div className="mb-6">
+            <BrowseControls
+              searchTerm={searchTerm}
+              onSearchChange={setSearchTerm}
+              onOpenFilters={() => setIsFiltersOpen(true)}
+              activeFilterCount={activeFilterCount}
+            />
           </div>
 
-          <div className="space-y-6">
+          <div className="mb-8">
             <ActiveFilters chips={activeChips} onRemove={removeChip} onClear={clearAllFilters} />
-            <ProductGrid products={filteredProducts} visibleCategories={visibleCategories} />
           </div>
+
+          {visibleCategories.length === 0 ? (
+            <div className="rounded-[28px] border border-dashed border-slate-300 bg-white/75 px-8 py-14 text-center shadow-[0_16px_40px_rgba(125,166,201,0.08)]">
+              <h3 className="text-2xl font-bold text-slate-900">No products found</h3>
+              <p className="mt-3 text-[15px] leading-7 text-slate-600">Try changing filters.</p>
+            </div>
+          ) : (
+            <div className="space-y-10">
+              {visibleCategories.map((categoryName) => (
+                <CategoryPreviewGrid
+                  key={categoryName}
+                  categoryName={categoryName}
+                  products={productsByCategory.get(categoryName) ?? []}
+                />
+              ))}
+            </div>
+          )}
         </section>
 
         <FiltersModal
@@ -409,8 +309,8 @@ export default function HomePageClient({
           onApply={setAppliedFilters}
           appliedFilters={appliedFilters}
           categoryOptions={categoryOptions}
-          priceRangeOptions={priceRangeOptions}
-          ratingOptions={ratingOptions}
+          priceRangeOptions={PRICE_RANGE_OPTIONS}
+          ratingOptions={RATING_OPTIONS}
           colorOptions={colorOptions}
           sizeOptions={sizeOptions}
           materialOptions={materialOptions}
@@ -451,7 +351,7 @@ export default function HomePageClient({
                     {panel.actions.map((action) => (
                       <Link
                         key={action}
-                        href={promoActionHref(action)}
+                        href={promoActionHrefs[action] ?? '/dashboard'}
                         className="rounded-lg border border-[#D9E2EC] bg-[#F8FAFC] px-4 py-2 text-[13px] font-medium text-[#0F172A] transition hover:border-[#2563EB] hover:bg-[#EFF6FF] hover:text-[#2563EB]"
                       >
                         {action}

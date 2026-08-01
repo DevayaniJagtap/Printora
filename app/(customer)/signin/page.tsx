@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import Image from 'next/image';
 import { CheckCircle2, Zap, Package, Building2, Printer } from 'lucide-react';
+import { AUTH_PROVIDERS_ENABLED } from '@/auth';
 import SignInForm from '../../components/auth/SignInForm';
 
 export const metadata: Metadata = {
@@ -138,7 +139,7 @@ export default function SignInPage() {
             </div>
 
             {/* Form (social + divider + fields) */}
-            <SignInForm />
+            <SignInForm enabledProviders={AUTH_PROVIDERS_ENABLED} />
 
             {/* Create account link */}
             <p className="mt-6 text-center text-[13px] text-[#475569]">

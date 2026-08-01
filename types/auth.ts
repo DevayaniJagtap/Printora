@@ -19,6 +19,8 @@ export interface CurrentUser {
   userId: string;
   name: string;
   email: string;
+  /** Avatar URL from an OAuth provider — absent for credentials accounts. */
+  image?: string | null;
   isLoggedIn: true;
 }
 

@@ -2,8 +2,42 @@
 
 import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
-import { ChevronDown, LogOut, User, UserCircle } from 'lucide-react';
+import Image from 'next/image';
+import { ChevronDown, LogOut, Package, Palette, Settings, User, UserCircle } from 'lucide-react';
+import { Heart } from 'lucide-react';
 import { useAuth } from '@/hooks/useAuth';
+
+const menuLinks = [
+  { href: '/account', label: 'My Profile', Icon: UserCircle },
+  { href: '/account/orders', label: 'My Orders', Icon: Package },
+  { href: '/favourites', label: 'Wishlist', Icon: Heart },
+  { href: '/account/saved-designs', label: 'Saved Designs', Icon: Palette },
+  { href: '/account/edit', label: 'Account Settings', Icon: Settings },
+];
+
+function Avatar({ name, image, size }: { name: string; image?: string | null; size: number }) {
+  if (image) {
+    return (
+      <Image
+        src={image}
+        alt={name}
+        width={size}
+        height={size}
+        className="flex-none rounded-full object-cover"
+        style={{ width: size, height: size }}
+      />
+    );
+  }
+
+  return (
+    <span
+      className="flex flex-none items-center justify-center rounded-full bg-[#2563EB]/10 text-[#2563EB]"
+      style={{ width: size, height: size }}
+    >
+      <User className="h-3 w-3" />
+    </span>
+  );
+}
 
 /**
  * Replaces the header's "Sign in" link with a profile/name/logout menu once a
@@ -46,34 +80,38 @@ export default function HeaderAuthSection({ variant }: { variant: 'desktop' | 'm
           aria-expanded={menuOpen}
           className="flex items-center gap-1.5 rounded px-2.5 py-1 text-[14px] text-[#475569] transition hover:text-[#2563EB]"
         >
-          <span className="flex h-5 w-5 items-center justify-center rounded-full bg-[#2563EB]/10 text-[#2563EB]">
-            <User className="h-3 w-3" />
-          </span>
+          <Avatar name={currentUser.name} image={currentUser.image} size={20} />
           {currentUser.name}
           <ChevronDown className={`h-3 w-3 transition-transform ${menuOpen ? 'rotate-180' : ''}`} />
         </button>
 
         {menuOpen && (
-          <div className="absolute right-0 top-full z-50 mt-1.5 w-48 overflow-hidden rounded-xl border border-[#E2E8F0] bg-white py-1.5 shadow-lg">
-            <div className="border-b border-[#F1F5F9] px-4 py-2.5">
-              <p className="truncate text-[13px] font-semibold text-[#0F172A]">{currentUser.name}</p>
-              <p className="truncate text-[12px] text-[#94A3B8]">{currentUser.email}</p>
+          <div className="absolute right-0 top-full z-50 mt-1.5 w-52 overflow-hidden rounded-xl border border-[#E2E8F0] bg-white py-1.5 shadow-lg">
+            <div className="flex items-center gap-2.5 border-b border-[#F1F5F9] px-4 py-2.5">
+              <Avatar name={currentUser.name} image={currentUser.image} size={32} />
+              <div className="min-w-0">
+                <p className="truncate text-[13px] font-semibold text-[#0F172A]">{currentUser.name}</p>
+                <p className="truncate text-[12px] text-[#94A3B8]">{currentUser.email}</p>
+              </div>
             </div>
-            <Link
-              href="/account"
-              onClick={() => setMenuOpen(false)}
-              className="flex w-full items-center gap-2 px-4 py-2.5 text-left text-[13px] text-[#475569] transition hover:bg-[#F8FAFC] hover:text-[#2563EB]"
-            >
-              <UserCircle className="h-3.5 w-3.5" />
-              My Account
-            </Link>
+            {menuLinks.map(({ href, label, Icon }) => (
+              <Link
+                key={href}
+                href={href}
+                onClick={() => setMenuOpen(false)}
+                className="flex w-full items-center gap-2 px-4 py-2.5 text-left text-[13px] text-[#475569] transition hover:bg-[#F8FAFC] hover:text-[#2563EB]"
+              >
+                <Icon className="h-3.5 w-3.5" />
+                {label}
+              </Link>
+            ))}
             <button
               type="button"
               onClick={() => {
                 setMenuOpen(false);
                 signOut();
               }}
-              className="flex w-full items-center gap-2 px-4 py-2.5 text-left text-[13px] text-[#475569] transition hover:bg-[#F8FAFC] hover:text-[#2563EB]"
+              className="flex w-full items-center gap-2 border-t border-[#F1F5F9] px-4 py-2.5 text-left text-[13px] text-[#475569] transition hover:bg-[#F8FAFC] hover:text-[#2563EB]"
             >
               <LogOut className="h-3.5 w-3.5" />
               Logout
@@ -104,7 +142,7 @@ export default function HeaderAuthSection({ variant }: { variant: 'desktop' | 'm
       title={currentUser.name}
       className="flex items-center gap-1 rounded p-2 text-[#475569] transition hover:text-[#2563EB] md:hidden"
     >
-      <User className="h-5 w-5" />
+      <Avatar name={currentUser.name} image={currentUser.image} size={20} />
     </Link>
   );
 }

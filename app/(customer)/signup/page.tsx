@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import Image from 'next/image';
 import { ArrowLeft } from 'lucide-react';
+import { AUTH_PROVIDERS_ENABLED } from '@/auth';
 import SignUpForm from '../../components/auth/SignUpForm';
 
 export const metadata: Metadata = {
@@ -28,7 +29,7 @@ export default function SignUpPage() {
           </p>
 
           <div className="mt-8">
-            <SignUpForm />
+            <SignUpForm enabledProviders={AUTH_PROVIDERS_ENABLED} />
           </div>
 
           <p className="mt-6 text-center text-[13px] text-[#475569]">

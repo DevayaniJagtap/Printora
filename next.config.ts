@@ -11,6 +11,12 @@ const nextConfig: NextConfig = {
         protocol: 'https',
         hostname: 'cms.cloudinary.vpsvc.com',
       },
+      {
+        // Google account profile photos, shown in the header once a user
+        // signs in with "Continue with Google".
+        protocol: 'https',
+        hostname: 'lh3.googleusercontent.com',
+      },
     ],
     // Serve AVIF where supported (smaller than WebP), falling back to WebP,
     // then the original format — cuts the bytes the homepage's product

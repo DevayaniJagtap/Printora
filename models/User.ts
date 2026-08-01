@@ -4,13 +4,14 @@ export interface UserDocument extends Document {
   firstName: string;
   lastName: string;
   email: string;
-  mobile: string;
+  /** Not collected by any OAuth provider, so optional — required only for the email/password signup form. */
+  mobile?: string;
 
   /** Set only for admin accounts, created via the dedicated Admin Registration flow. */
   username?: string;
 
-  /** bcrypt hash — never the plaintext password. */
-  password: string;
+  /** bcrypt hash — never the plaintext password. Absent for OAuth-only accounts (see signIn()'s guard in actions/user.ts). */
+  password?: string;
 
   /** User role */
   role: 'user' | 'admin';
@@ -23,6 +24,13 @@ export interface UserDocument extends Document {
   /** Set only while a "forgot password" reset link is outstanding. */
   resetToken?: string;
   resetTokenExpiresAt?: string;
+
+  /** How this account was created — drives the "use Google sign-in instead" message on the credentials form. */
+  provider: 'credentials' | 'google' | 'microsoft' | 'apple';
+  /** The provider's own stable user id (OAuth `account.providerAccountId`) — absent for credentials accounts. */
+  providerAccountId?: string;
+  /** Avatar URL from the OAuth provider, shown in the header instead of the initials placeholder. */
+  image?: string;
 }
 
 const userSchema = new Schema<UserDocument>({
@@ -46,7 +54,6 @@ const userSchema = new Schema<UserDocument>({
 
   mobile: {
     type: String,
-    required: true,
   },
 
   username: {
@@ -55,7 +62,6 @@ const userSchema = new Schema<UserDocument>({
 
   password: {
     type: String,
-    required: true,
   },
 
   role: {
@@ -81,6 +87,21 @@ const userSchema = new Schema<UserDocument>({
   },
 
   resetTokenExpiresAt: {
+    type: String,
+  },
+
+  provider: {
+    type: String,
+    enum: ['credentials', 'google', 'microsoft', 'apple'],
+    default: 'credentials',
+    required: true,
+  },
+
+  providerAccountId: {
+    type: String,
+  },
+
+  image: {
     type: String,
   },
 });

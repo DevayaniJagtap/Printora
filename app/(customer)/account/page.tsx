@@ -7,6 +7,7 @@ import {
   Lock,
   MapPin,
   Package,
+  Palette,
   Pencil,
   Receipt,
   Settings,
@@ -95,6 +96,12 @@ export default async function AccountPage() {
         { label: 'View Cart', href: '/cart' },
         { label: 'Checkout', href: '/checkout' },
       ],
+    },
+    {
+      icon: Palette,
+      title: 'Saved Designs',
+      href: '/account/saved-designs',
+      links: [{ label: 'View saved designs', href: '/account/saved-designs' }],
     },
     {
       icon: CreditCard,

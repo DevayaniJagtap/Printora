@@ -130,7 +130,7 @@ export async function getAdminUser(userId: string): Promise<AdminUserDetail | nu
     firstName: user.firstName,
     lastName: user.lastName,
     email: user.email,
-    mobile: user.mobile,
+    mobile: user.mobile ?? '',
     role: user.role,
     joinedDate: user.createdAt,
     disabled: user.disabled === true,

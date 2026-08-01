@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
@@ -10,6 +10,21 @@ import { AlertCircle, Check, Eye, EyeOff, Loader2 } from 'lucide-react';
 import SocialLogin from './SocialLogin';
 import FloatingField from './FloatingField';
 import { useAuth } from '@/hooks/useAuth';
+
+type SocialProvider = 'google' | 'microsoft' | 'apple';
+
+const OAUTH_ERROR_MESSAGES: Record<string, string> = {
+  OAuthNoEmail: 'Your account did not share an email address, so we could not sign you in. Please try a different sign-in method.',
+  OAuthEmailNotVerified: 'That email address is not verified with the provider you used. Please try a different sign-in method.',
+  AccountDisabled: 'This account has been disabled. Please contact support.',
+  OAuthAccountNotLinked: 'That email is already used by a different sign-in method. Please sign in the way you originally created your account.',
+  AccessDenied: 'Access was denied. Please try again.',
+  Configuration: 'This sign-in method is not configured correctly. Please try a different one.',
+};
+
+function oauthErrorMessage(code: string): string {
+  return OAUTH_ERROR_MESSAGES[code] ?? 'Something went wrong signing you in. Please try again.';
+}
 
 const schema = z.object({
   email: z
@@ -25,12 +40,20 @@ const schema = z.object({
 
 type FormData = z.infer<typeof schema>;
 
-export default function SignInForm() {
+export default function SignInForm({ enabledProviders }: { enabledProviders: Record<SocialProvider, boolean> }) {
   const [showPassword, setShowPassword] = useState(false);
   const [serverError, setServerError] = useState<string | null>(null);
   const [success, setSuccess] = useState(false);
   const router = useRouter();
   const { signIn } = useAuth();
+
+  // Surfaces failures NextAuth redirects back here with after an OAuth
+  // attempt (e.g. /signin?error=AccessDenied) — read once on mount, same
+  // as the ?redirect= convention used elsewhere on this form.
+  useEffect(() => {
+    const errorCode = new URLSearchParams(window.location.search).get('error');
+    if (errorCode) setServerError(oauthErrorMessage(errorCode));
+  }, []);
 
   const {
     register,
@@ -75,7 +98,7 @@ export default function SignInForm() {
 
   return (
     <>
-      <SocialLogin />
+      <SocialLogin enabledProviders={enabledProviders} />
 
       {/* Divider */}
       <div className="my-5 flex items-center gap-4">

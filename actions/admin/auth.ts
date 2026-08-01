@@ -90,7 +90,7 @@ export async function adminSignIn(input: AdminSignInInput): Promise<AuthResult<C
 
   await dbConnect();
   const admin = await User.findOne({ email, role: 'admin' });
-  if (!admin) {
+  if (!admin || !admin.password) {
     return { success: false, error: 'Invalid email or password.' };
   }
 

@@ -58,6 +58,11 @@ export async function signIn(input: SignInInput): Promise<AuthResult<CurrentUser
     return { success: false, error: 'Invalid email or password.' };
   }
 
+  if (!user.password) {
+    const providerLabel = user.provider.charAt(0).toUpperCase() + user.provider.slice(1);
+    return { success: false, error: `This account uses ${providerLabel} sign-in. Please continue with ${providerLabel} instead.` };
+  }
+
   const passwordMatches = await bcrypt.compare(input.password, user.password);
   if (!passwordMatches) {
     return { success: false, error: 'Invalid email or password.' };
@@ -72,7 +77,7 @@ export async function signIn(input: SignInInput): Promise<AuthResult<CurrentUser
 
   return {
     success: true,
-    data: { userId, name: `${user.firstName} ${user.lastName}`, email: user.email, isLoggedIn: true },
+    data: { userId, name: `${user.firstName} ${user.lastName}`, email: user.email, image: user.image, isLoggedIn: true },
   };
 }
 
@@ -92,6 +97,7 @@ export async function getCurrentUser(): Promise<CurrentUser | null> {
     userId: user._id.toString(),
     name: `${user.firstName} ${user.lastName}`,
     email: user.email,
+    image: user.image,
     isLoggedIn: true,
   };
 }
@@ -108,7 +114,7 @@ export async function getProfile(): Promise<AuthGuarded<ProfileDetails>> {
     await dbConnect();
     const user = await User.findById(userId);
     if (!user) throw new Error('User not found');
-    return { firstName: user.firstName, lastName: user.lastName, email: user.email, mobile: user.mobile };
+    return { firstName: user.firstName, lastName: user.lastName, email: user.email, mobile: user.mobile ?? '' };
   });
 }
 
@@ -141,6 +147,9 @@ export async function changePassword(currentPassword: string, newPassword: strin
     await dbConnect();
     const user = await User.findById(userId);
     if (!user) return { success: false, error: 'User not found.' };
+    if (!user.password) {
+      return { success: false, error: 'This account signs in with an OAuth provider and has no password to change.' };
+    }
 
     const currentMatches = await bcrypt.compare(currentPassword, user.password);
     if (!currentMatches) return { success: false, error: 'Current password is incorrect.' };
