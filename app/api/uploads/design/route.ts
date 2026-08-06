@@ -65,11 +65,13 @@ export async function POST(request: Request) {
     addRandomSuffix: false,
   });
 
+  const previewPath = `/api/uploads/design/preview?pathname=${encodeURIComponent(blob.pathname)}`;
+
   const result: Result<UploadedFile> = {
     success: true,
     data: {
       name: safeOriginalName(uploaded.name),
-      previewUrl: blob.url,
+      previewUrl: previewPath,
     },
   };
 
