@@ -5,6 +5,18 @@ import type { Result } from '@/types/result';
 
 type UploadResponse = Result<UploadedFile> | { authRequired: true };
 
+export function parseUploadResponseBody(body: string): UploadResponse {
+  if (!body) {
+    return { success: false, error: 'Upload failed. Please try again.' };
+  }
+
+  try {
+    return JSON.parse(body) as UploadResponse;
+  } catch {
+    return { success: false, error: 'Upload failed. Please try again.' };
+  }
+}
+
 export class UploadFailedError extends Error {
   constructor(message: string) {
     super(message);
@@ -34,7 +46,8 @@ export async function uploadIfNeeded(file: UploadedFile | null): Promise<Uploade
     body: formData,
   });
 
-  const result = (await response.json()) as UploadResponse;
+  const text = await response.text();
+  const result = parseUploadResponseBody(text);
   if ('authRequired' in result) return null; // not signed in — the subsequent add-to-cart call surfaces this the same way it always has
 
   if (!result.success) {

@@ -1,10 +1,8 @@
-import { mkdir, writeFile } from 'fs/promises';
-import path from 'path';
+import { put } from '@vercel/blob';
 import { getSession } from '@/lib/session';
 import type { UploadedFile } from '@/lib/cart';
 import type { Result } from '@/types/result';
 
-const UPLOADS_DIR = path.join(process.cwd(), 'public', 'uploads');
 const MAX_UPLOAD_BYTES = 8 * 1024 * 1024;
 
 export const runtime = 'nodejs';
@@ -29,7 +27,7 @@ function generateUploadFilename(mime: string): string {
 }
 
 function safeOriginalName(name: string): string {
-  return path.basename(name).replace(/[^\w.-]/g, '_') || 'design-upload';
+  return name.replace(/[^\w.-]/g, '_').replace(/^_+|_+$/g, '') || 'design-upload';
 }
 
 export async function POST(request: Request) {
@@ -60,16 +58,18 @@ export async function POST(request: Request) {
   }
 
   const buffer = Buffer.from(await uploaded.arrayBuffer());
-  await mkdir(UPLOADS_DIR, { recursive: true });
-
   const filename = generateUploadFilename(mime);
-  await writeFile(path.join(UPLOADS_DIR, filename), buffer);
+  const blob = await put(`designs/${filename}`, buffer, {
+    access: 'public',
+    contentType: mime,
+    addRandomSuffix: false,
+  });
 
   const result: Result<UploadedFile> = {
     success: true,
     data: {
       name: safeOriginalName(uploaded.name),
-      previewUrl: `/uploads/${filename}`,
+      previewUrl: blob.url,
     },
   };
 
