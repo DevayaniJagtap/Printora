@@ -15,18 +15,18 @@ export async function GET(request: Request) {
     return new Response('Missing pathname', { status: 400 });
   }
 
-  const blob = await get(pathname, {
+  const result = await get(pathname, {
     access: 'private',
   });
 
-  if (!blob) {
+  if (!result || !result.stream) {
     return new Response('Not found', { status: 404 });
   }
 
-  return new Response(blob.body, {
+  return new Response(result.stream, {
     status: 200,
     headers: {
-      'Content-Type': blob.contentType ?? 'application/octet-stream',
+      'Content-Type': result.headers.get('content-type') ?? 'application/octet-stream',
       'Cache-Control': 'public, max-age=31536000, immutable',
     },
   });
