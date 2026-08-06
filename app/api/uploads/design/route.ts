@@ -60,7 +60,7 @@ export async function POST(request: Request) {
   const buffer = Buffer.from(await uploaded.arrayBuffer());
   const filename = generateUploadFilename(mime);
   const blob = await put(`designs/${filename}`, buffer, {
-    access: 'public',
+    access: 'private',
     contentType: mime,
     addRandomSuffix: false,
   });
