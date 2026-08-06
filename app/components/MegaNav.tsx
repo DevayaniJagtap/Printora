@@ -58,6 +58,8 @@ function MegaPanel({ category }: { category: NavCategory }) {
                   alt={category.featured.title}
                   fill
                   sizes="220px"
+                  loading="eager"
+                  fetchPriority="high"
                   className="object-cover transition duration-300 hover:scale-105"
                 />
               </div>
