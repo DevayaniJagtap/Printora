@@ -13,7 +13,7 @@
    that logic lives, so every product behaves identically.
    ───────────────────────────────────────────────────────────── */
 
-import { uploadIfNeeded } from '@/lib/uploadIfNeeded';
+import { UploadFailedError, uploadIfNeeded } from '@/lib/uploadIfNeeded';
 import { buildCartItem, type UploadedFile } from '@/lib/cart';
 
 export interface SubmitCartItemInput {
@@ -81,6 +81,7 @@ export async function submitCartItem(input: SubmitCartItemInput): Promise<Submit
     return { ok };
   } catch (err) {
     console.error('[submitCartItem] failed:', err);
+    if (err instanceof UploadFailedError) return { ok: false, error: err.message };
     return { ok: false, error: 'Something went wrong while adding this to your cart. Please try again.' };
   }
 }

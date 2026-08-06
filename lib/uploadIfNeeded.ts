@@ -1,7 +1,16 @@
 'use client';
 
-import { uploadDesignFile } from '@/actions/upload';
 import type { UploadedFile } from '@/lib/cart';
+import type { Result } from '@/types/result';
+
+type UploadResponse = Result<UploadedFile> | { authRequired: true };
+
+export class UploadFailedError extends Error {
+  constructor(message: string) {
+    super(message);
+    this.name = 'UploadFailedError';
+  }
+}
 
 /**
  * Ensures a file selected in the browser is backed by a real, small server
@@ -15,15 +24,22 @@ export async function uploadIfNeeded(file: UploadedFile | null): Promise<Uploade
   if (!file) return null;
   if (!file.previewUrl.startsWith('data:')) return file;
 
-  const guarded = await uploadDesignFile(file.previewUrl, file.name);
-  if (!guarded.ok) return null; // not signed in — the subsequent add-to-cart call surfaces this the same way it always has
+  const blob = await fetch(file.previewUrl).then((res) => res.blob());
+  const formData = new FormData();
+  formData.append('file', blob, file.name);
 
-  if (!guarded.data.success) {
-    // A real, actionable failure (e.g. file too large) — don't silently drop
-    // the design and let the user think it was attached.
-    window.alert(guarded.data.error);
-    return null;
+  const response = await fetch('/api/uploads/design', {
+    method: 'POST',
+    credentials: 'same-origin',
+    body: formData,
+  });
+
+  const result = (await response.json()) as UploadResponse;
+  if ('authRequired' in result) return null; // not signed in — the subsequent add-to-cart call surfaces this the same way it always has
+
+  if (!result.success) {
+    throw new UploadFailedError(result.error);
   }
 
-  return guarded.data.data;
+  return result.data;
 }
