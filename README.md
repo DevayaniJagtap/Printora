@@ -1,36 +1,188 @@
-printora-logo.pngThis is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Printora – Custom Printing Platform
 
-## Getting Started
+## 1. Project Overview
 
-First, run the development server:
+Printora is a custom printing e-commerce platform that allows users to explore different printing products and customize their selections.
+
+The application provides product categories, product details, customization options, user authentication, and product management.
+
+This project uses the MERN-related technologies MongoDB, Express.js, React.js, and Node.js, with Next.js for the frontend application.
+
+## 2. Features
+
+- Product categories and product listings.
+- Dynamic product pages using reusable components and JSON data.
+- Product customization options.
+- User authentication.
+- Admin product management.
+- MongoDB database integration.
+- Express.js REST API for retrieving products.
+- API input validation and error handling.
+
+## 3. Technologies Used
+
+| Technology | Purpose |
+|---|---|
+| Next.js | Frontend application |
+| React.js | UI components |
+| Tailwind CSS | Styling |
+| Node.js | Backend runtime |
+| Express.js | REST API |
+| MongoDB | Database |
+| Mongoose | Database operations |
+| JavaScript | Backend development |
+| Git and GitHub | Version control |
+
+## 4. Project Architecture
+
+The application contains two main parts:
+
+**Frontend**
+- Built using Next.js and React.js.
+- Displays product categories and product details.
+- Uses reusable components and JSON-based product data.
+
+**Backend**
+- Built using Node.js and Express.js.
+- Connects to MongoDB using Mongoose.
+- Provides REST API endpoints to retrieve product information.
+
+### Architecture Flow
+
+User → Next.js / React Frontend → Express.js API → Mongoose → MongoDB
+
+The Express API can also be tested independently using a browser or API testing tool.
+
+## 5. Backend API Endpoints
+
+Base URL: `http://localhost:5000`
+
+| Method | Endpoint | Description |
+|---|---|---|
+| GET | `/api/health` | Checks server status |
+| GET | `/api/products` | Retrieves all products |
+| GET | `/api/products/:slug` | Retrieves a product by slug |
+
+### Example API Requests
+
+Get all products:
+
+`GET http://localhost:5000/api/products`
+
+Get a single product:
+
+`GET http://localhost:5000/api/products/classic-pique-polo`
+
+### Error Handling
+
+- 400 – Invalid product slug.
+- 404 – Product not found or API route not found.
+- 500 – Server or database error.
+
+## 6. Installation and Setup
+
+### Prerequisites
+
+- Node.js
+- npm
+- MongoDB connection
+- Git
+
+### Step 1: Clone the Repository
+
+```bash
+git clone https://github.com/DevayaniJagtap/Printora.git
+cd Printora
+```
+
+### Step 2: Install Dependencies
+
+```bash
+npm install
+```
+
+### Step 3: Configure Environment Variables
+
+Create a `.env.local` file in the project root.
+
+Add your MongoDB connection string:
+
+```env
+MONGODB_URI=your_mongodb_connection_string
+```
+
+Do not upload your `.env.local` file or database credentials to GitHub.
+
+### Step 4: Start the Frontend
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open `http://localhost:3000`.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### Step 5: Start the Express Backend
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Open another terminal and run:
 
-## Learn More
+```bash
+npm run server
+```
 
-To learn more about Next.js, take a look at the following resources:
+The backend runs at `http://localhost:5000`.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## 7. API Testing
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!  
+The following API tests were performed:
 
-## Deploy on Vercel
+| Test Case | Expected Result | Status |
+|---|---|---|
+| Health check | 200 OK | Passed |
+| Retrieve all products | 200 OK | Passed |
+| Retrieve product by slug | 200 OK | Passed |
+| Invalid product slug | 400 Bad Request | Passed |
+| Non-existing product | 404 Not Found | Passed |
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+The GET all products API successfully retrieved 664 products during testing.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## 8. Screenshots
+
+Add screenshots of:
+
+1. Printora homepage.
+2. Product listing page.
+3. Product customization page.
+4. MongoDB connection and backend terminal.
+5. GET all products API response.
+6. GET product by slug API response.
+7. Invalid slug and product not found responses.
+
+## 9. AI Development Experience – Code0
+
+Code0 was used as a development assistance tool during the project.
+
+Document 3–5 actual development activities. For each activity, explain:
+
+- Task given to Code0.
+- How Code0 helped.
+- What was independently verified.
+- Final outcome.
+
+The completed activity records are included in the Code0 Development Activities section of this README.
+
+## 10. Current Limitations
+
+- The Express product API currently supports GET operations.
+- POST, PUT and DELETE product endpoints have not been implemented in this Express API.
+- The existing frontend is not connected to these new Express GET endpoints.
+- API testing was performed independently of the frontend.
+
+## 11. GitHub Repository
+
+Repository: https://github.com/DevayaniJagtap/Printora
+
+## 12. Conclusion
+
+Printora demonstrates a custom printing e-commerce platform with a React-based frontend, MongoDB database integration, and an Express.js backend.
+
+The project includes product retrieval APIs, database connectivity, input validation, error handling, and API testing.
