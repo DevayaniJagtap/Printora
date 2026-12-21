@@ -1,4 +1,3 @@
-
 const mongoose = require("mongoose");
 const path = require("path");
 const dotenv = require("dotenv");
@@ -14,8 +13,9 @@ async function connectDB() {
     throw new Error("MONGODB_URI is missing in .env.local");
   }
 
-  await mongoose.connect(MONGODB_URI);
+  await mongoose.connect(MONGODB_URI, {
     dbName: "devayanijagtap63_db_user"
+  });
 
   console.log("MongoDB connected successfully!");
 }
