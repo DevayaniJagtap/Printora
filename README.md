@@ -1,188 +1,479 @@
-# Printora – Custom Printing Platform
+# Printora – Custom Printing & E-Commerce Platform
 
 ## 1. Project Overview
 
-Printora is a custom printing e-commerce platform that allows users to explore different printing products and customize their selections.
+**Printora** is a custom printing and e-commerce web application that allows customers to explore printing products, customize product options, and manage their shopping experience.
 
-The application provides product categories, product details, customization options, user authentication, and product management.
+The platform provides a customer-facing website and an Admin Panel for product management. It uses a reusable, data-driven product structure to display different product categories and their specific customization options.
 
-This project uses the MERN-related technologies MongoDB, Express.js, React.js, and Node.js, with Next.js for the frontend application.
+**Live Website:** https://digitalprintora.tech/  
+**GitHub Repository:** https://github.com/DevayaniJagtap/Printora
 
-## 2. Features
+---
 
-- Product categories and product listings.
-- Dynamic product pages using reusable components and JSON data.
-- Product customization options.
+## 2. Project Objectives
+
+- Develop a responsive custom printing e-commerce platform.
+- Provide multiple printing product categories.
+- Implement reusable product pages using JSON-based configuration.
+- Provide product customization options.
+- Integrate MongoDB for storing application data.
+- Develop backend APIs for retrieving product information.
+- Provide an Admin Panel for product management.
+- Maintain structured, reusable, and maintainable code.
+
+---
+
+## 3. Key Features
+
+### Customer Website
+
+- Responsive homepage and navigation.
+- Multiple product categories.
+- Product listing and product detail pages.
+- Product-specific customization options.
+- Dynamic product information.
+- Product pricing and availability information.
 - User authentication.
-- Admin product management.
-- MongoDB database integration.
-- Express.js REST API for retrieving products.
-- API input validation and error handling.
+- Shopping experience with product selection.
 
-## 3. Technologies Used
+### Admin Panel
+
+- Admin dashboard interface.
+- Product management.
+- Product information management.
+- MongoDB integration for product data.
+- Backend API integration for retrieving product information.
+
+### Backend
+
+- Node.js and Express.js server.
+- MongoDB database connection using Mongoose.
+- REST API endpoints.
+- Product retrieval by category-independent product slug.
+- Input validation and error responses.
+- Health-check endpoint.
+
+---
+
+## 4. Technologies Used
 
 | Technology | Purpose |
 |---|---|
-| Next.js | Frontend application |
-| React.js | UI components |
-| Tailwind CSS | Styling |
+| Next.js | Frontend application framework |
+| React.js | User interface development |
+| Tailwind CSS | Styling and responsive design |
 | Node.js | Backend runtime |
-| Express.js | REST API |
+| Express.js | REST API development |
 | MongoDB | Database |
-| Mongoose | Database operations |
-| JavaScript | Backend development |
-| Git and GitHub | Version control |
+| Mongoose | MongoDB object modeling |
+| JavaScript | Application development |
+| Git & GitHub | Version control |
 
-## 4. Project Architecture
+---
 
-The application contains two main parts:
+## 5. Project Architecture
 
-**Frontend**
-- Built using Next.js and React.js.
-- Displays product categories and product details.
-- Uses reusable components and JSON-based product data.
+The project follows a frontend, backend, and database architecture.
 
-**Backend**
-- Built using Node.js and Express.js.
-- Connects to MongoDB using Mongoose.
-- Provides REST API endpoints to retrieve product information.
-
-### Architecture Flow
-
-User → Next.js / React Frontend → Express.js API → Mongoose → MongoDB
-
-The Express API can also be tested independently using a browser or API testing tool.
-
-## 5. Backend API Endpoints
-
-Base URL: `http://localhost:5000`
-
-| Method | Endpoint | Description |
-|---|---|---|
-| GET | `/api/health` | Checks server status |
-| GET | `/api/products` | Retrieves all products |
-| GET | `/api/products/:slug` | Retrieves a product by slug |
-
-### Example API Requests
-
-Get all products:
-
-`GET http://localhost:5000/api/products`
-
-Get a single product:
-
-`GET http://localhost:5000/api/products/classic-pique-polo`
-
-### Error Handling
-
-- 400 – Invalid product slug.
-- 404 – Product not found or API route not found.
-- 500 – Server or database error.
-
-## 6. Installation and Setup
-
-### Prerequisites
-
-- Node.js
-- npm
-- MongoDB connection
-- Git
-
-### Step 1: Clone the Repository
-
-```bash
-git clone https://github.com/DevayaniJagtap/Printora.git
-cd Printora
+```text
+                 CUSTOMER / ADMIN
+                        |
+                        v
+                Next.js / React UI
+                        |
+                        v
+                 Backend API
+                 Node.js + Express
+                        |
+             -----------------------
+             |                     |
+             v                     v
+       Product API           Health API
+             |
+             v
+          Mongoose
+             |
+             v
+          MongoDB
+          Database
+          printora
+             |
+             v
+          products
 ```
 
-### Step 2: Install Dependencies
+### Architecture Description
 
-```bash
-npm install
+1. The frontend provides customer and admin interfaces.
+2. The frontend communicates with backend API endpoints.
+3. Express.js handles incoming API requests.
+4. Mongoose manages communication with MongoDB.
+5. MongoDB stores product information in the `printora` database.
+6. The backend returns product data in JSON format.
+
+---
+
+## 6. Product Management Using JSON
+
+Printora uses a reusable product-page approach to maintain consistency across different product categories.
+
+Instead of creating completely separate page structures for every product, common product information and category-specific customization options are organized using structured data.
+
+### Benefits
+
+- Reusable product page structure.
+- Easier product management.
+- Category-specific customization options.
+- Reduced duplicate code.
+- Easier integration with backend APIs.
+
+---
+
+## 7. Project Structure
+
+The main project structure is organized as follows. Exact folders may vary depending on the current repository.
+
+```text
+Printora/
+│
+├── app/
+│   ├── page.js
+│   ├── admin/
+│   └── api/
+│
+├── components/
+│
+├── public/
+│   └── screenshots/
+│
+├── server/
+│   ├── server.js
+│   ├── db.js
+│   ├── Product.js
+│   └── productRoutes.js
+│
+├── .gitignore
+├── package.json
+├── package-lock.json
+└── README.md
 ```
 
-### Step 3: Configure Environment Variables
+### Important Backend Files
 
-Create a `.env.local` file in the project root.
+| File | Description |
+|---|---|
+| `server.js` | Express server and API endpoints |
+| `db.js` | MongoDB connection configuration |
+| `Product.js` | Mongoose product schema |
+| `productRoutes.js` | Product route definitions |
 
-Add your MongoDB connection string:
+---
+
+## 8. Database Configuration
+
+**Database:** MongoDB  
+**Database Name:** `printora`  
+**Collection:** `products`
+
+The product collection stores information such as:
+
+- Product ID
+- Product slug
+- Product name
+- Description
+- Product images
+- Price and original price
+- Rating and review count
+- Stock availability
+- Product colors
+- Product attributes
+- Customization information
+- Category information
+
+The database connection is configured through an environment variable.
+
+### Environment Variable
+
+Create a `.env.local` file in the project root:
 
 ```env
 MONGODB_URI=your_mongodb_connection_string
 ```
 
-Do not upload your `.env.local` file or database credentials to GitHub.
+**Important:** Never upload `.env.local` or database credentials to GitHub.
 
-### Step 4: Start the Frontend
+---
+
+## 9. Installation and Setup
+
+### Prerequisites
+
+- Node.js installed.
+- npm installed.
+- MongoDB database configured.
+- Git installed.
+
+### Step 1: Clone the Repository
+
+```bash
+git clone https://github.com/DevayaniJagtap/Printora.git
+```
+
+### Step 2: Navigate to the Project
+
+```bash
+cd Printora
+```
+
+### Step 3: Install Dependencies
+
+```bash
+npm install
+```
+
+### Step 4: Configure Environment Variables
+
+Create `.env.local` in the root directory and add your MongoDB connection string.
+
+```env
+MONGODB_URI=your_mongodb_connection_string
+```
+
+### Step 5: Start the Frontend
 
 ```bash
 npm run dev
 ```
 
-Open `http://localhost:3000`.
+Open:
 
-### Step 5: Start the Express Backend
+```text
+http://localhost:3000
+```
 
-Open another terminal and run:
+### Step 6: Start the Backend
+
+Open another terminal in the project directory:
 
 ```bash
 npm run server
 ```
 
-The backend runs at `http://localhost:5000`.
+Backend URL:
 
-## 7. API Testing
+```text
+http://localhost:5000
+```
 
-The following API tests were performed:
+---
 
-| Test Case | Expected Result | Status |
-|---|---|---|
-| Health check | 200 OK | Passed |
-| Retrieve all products | 200 OK | Passed |
-| Retrieve product by slug | 200 OK | Passed |
-| Invalid product slug | 400 Bad Request | Passed |
-| Non-existing product | 404 Not Found | Passed |
+## 10. Backend API Documentation
 
-The GET all products API successfully retrieved 664 products during testing.
+The backend provides REST API endpoints for application health and product retrieval.
 
-## 8. Screenshots
+### 10.1 Health Check API
 
-Add screenshots of:
+**Endpoint:**
 
-1. Printora homepage.
-2. Product listing page.
-3. Product customization page.
-4. MongoDB connection and backend terminal.
-5. GET all products API response.
-6. GET product by slug API response.
-7. Invalid slug and product not found responses.
+```http
+GET /api/health
+```
 
-## 9. AI Development Experience – Code0
+**Purpose:** Checks whether the backend server is running.
 
-Code0 was used as a development assistance tool during the project.
+### 10.2 Get All Products
 
-Document 3–5 actual development activities. For each activity, explain:
+**Endpoint:**
 
-- Task given to Code0.
-- How Code0 helped.
-- What was independently verified.
-- Final outcome.
+```http
+GET /api/products
+```
 
-The completed activity records are included in the Code0 Development Activities section of this README.
+**Purpose:** Retrieves all products from MongoDB.
 
-## 10. Current Limitations
+**Successful response structure:**
 
-- The Express product API currently supports GET operations.
-- POST, PUT and DELETE product endpoints have not been implemented in this Express API.
-- The existing frontend is not connected to these new Express GET endpoints.
-- API testing was performed independently of the frontend.
+```json
+{
+  "success": true,
+  "count": 664,
+  "data": []
+}
+```
 
-## 11. GitHub Repository
+The actual product objects are returned inside the `data` array.
 
-Repository: https://github.com/DevayaniJagtap/Printora
+### 10.3 Get Product by Slug
 
-## 12. Conclusion
+**Endpoint:**
 
-Printora demonstrates a custom printing e-commerce platform with a React-based frontend, MongoDB database integration, and an Express.js backend.
+```http
+GET /api/products/:slug
+```
 
-The project includes product retrieval APIs, database connectivity, input validation, error handling, and API testing.
+**Example:**
+
+```http
+GET /api/products/classic-pique-polo
+```
+
+**Purpose:** Retrieves a specific product using its slug.
+
+### 10.4 Error Handling
+
+The backend handles:
+
+- Invalid product slugs.
+- Products that do not exist.
+- Unknown API routes.
+- Database connection errors.
+
+---
+
+## 11. Testing and Verification
+
+The following backend checks were performed during development.
+
+| Test | Result |
+|---|---|
+| MongoDB connection | Successful |
+| Backend server startup | Successful |
+| Health API | Successful |
+| Get all products API | Successful |
+| Product count | 664 |
+| Get product by slug | Successful |
+| Invalid slug handling | Tested |
+| Non-existent product handling | Tested |
+
+**Verified database result:** The `printora` database contains 664 product documents in the `products` collection at the time of testing.
+
+---
+
+## 12. Screenshots
+
+Add actual project screenshots to the `public/screenshots/` directory and use the image references below for the screenshots you have saved.
+
+### Homepage
+
+![Printora Homepage](public/screenshots/homepage.png)
+
+### Product Listing
+
+![Product Listing](public/screenshots/products.png)
+
+### Product Customization
+
+![Product Customization](public/screenshots/product-customization.png)
+
+### Admin Dashboard
+
+![Admin Dashboard](public/screenshots/admin-dashboard.png)
+
+### Admin Product Management
+
+![Admin Product Management](public/screenshots/admin-products.png)
+
+### Backend Health API
+
+![Health API](public/screenshots/api-health.png)
+
+### Products API
+
+![Products API](public/screenshots/api-products.png)
+
+---
+
+## 13. AI-Assisted Development – Code0
+
+Code0 was explored as an AI-assisted development tool during the project.
+
+The development workflow focused on understanding existing code, identifying issues, and validating changes independently.
+
+### Development Activities
+
+**Activity 1: Project Structure Review**
+
+- Reviewed the existing project structure.
+- Inspected frontend and backend files.
+- Identified the responsibilities of important project files.
+
+**Activity 2: Backend Code Review**
+
+- Reviewed the Express server implementation.
+- Examined the MongoDB connection configuration.
+- Inspected the product schema and API implementation.
+
+**Activity 3: Database Configuration**
+
+- Investigated the database connection and collection configuration.
+- Identified the database name configuration issue.
+- Verified the connection against the intended `printora` database.
+
+**Activity 4: API Testing**
+
+- Checked the health endpoint.
+- Verified product retrieval.
+- Tested retrieving an individual product using its slug.
+
+**Activity 5: Documentation**
+
+- Organized project information.
+- Documented the project architecture, setup instructions, API endpoints, and testing results.
+- Reviewed the documentation against the implemented project.
+
+### Independent Verification
+
+AI-generated suggestions were not treated as automatically correct. Changes and API behavior were checked using the local development environment and MongoDB.
+
+Code0 authentication and execution limitations affected some development activities, so this documentation does not claim that every implementation or test was completed automatically by Code0.
+
+---
+
+## 14. Challenges Faced
+
+During development, the following challenges were addressed:
+
+1. Maintaining a consistent UI across multiple product categories.
+2. Creating reusable product-page structures.
+3. Managing category-specific product customization options.
+4. Configuring MongoDB connectivity.
+5. Retrieving product information through backend APIs.
+6. Debugging backend server and API issues.
+7. Maintaining frontend and backend integration.
+
+---
+
+## 15. Future Enhancements
+
+- Improve automated testing.
+- Complete and strengthen admin authentication and authorization.
+- Add product creation, editing, and deletion workflows where required.
+- Integrate shopping cart and checkout functionality.
+- Add payment gateway integration.
+- Improve API validation and security.
+- Add order management and tracking.
+- Improve application performance and deployment monitoring.
+
+---
+
+## 16. Conclusion
+
+Printora demonstrates the development of a custom printing and e-commerce platform using modern web technologies.
+
+The project combines a reusable React-based frontend, Node.js and Express backend APIs, and MongoDB database integration. It provides customer-facing product pages, customization features, and an admin interface for product management.
+
+The project also provided practical experience in frontend development, backend API development, database integration, debugging, testing, GitHub version control, and AI-assisted development.
+
+---
+
+## 17. Project Links
+
+- **Live Website:** https://digitalprintora.tech/
+- **GitHub Repository:** https://github.com/DevayaniJagtap/Printora
+
+---
+
+**Project:** Printora – Custom Printing & E-Commerce Platform  
+**Technology:** MERN-related stack with Next.js  
+**Developer:** Devayani Jagtap
