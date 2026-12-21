@@ -14,7 +14,7 @@ async function connectDB() {
   }
 
   await mongoose.connect(MONGODB_URI, {
-    dbName: "devayanijagtap63_db_user"
+    dbName: "printora"
   });
 
   console.log("MongoDB connected successfully!");
